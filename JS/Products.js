@@ -9,7 +9,7 @@ const ZakProducts = (() => {
     if (!grid) return;
 
     try {
-      const response = await fetch("data/products.json");
+      const response = await fetch("Data/Products.json");
       if (!response.ok) throw new Error("Failed to load product catalog.");
       allProducts = await response.json();
 
