@@ -1,0 +1,80 @@
+[
+  {
+    "id": "zak-01",
+    "name": "Affan",
+    "category": "Soil Enhancers",
+    "packSize": "25 kg HDPE Bag",
+    "image": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80",
+    "tagline": "High-potency potassium humate granules for root zone activation",
+    "benefits": [
+      "Increases cation exchange capacity & nutrient uptake",
+      "Improves soil water retention in arid conditions",
+      "100% water-soluble slow-release organic carbon"
+    ]
+  },
+  {
+    "id": "zak-02",
+    "name": "Zak NutriMax Chelated Micro-Mix",
+    "category": "Crop Nutrition",
+    "packSize": "1 kg / 5 kg Foil Pouch",
+    "image": "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=800&q=80",
+    "tagline": "Balanced EDTA chelated Zinc, Iron, Manganese & Boron formula",
+    "benefits": [
+      "Prevents chlorosis and micronutrient deficiencies",
+      "Rapid foliar absorption with zero leaf burn",
+      "Boosts flowering and uniform fruit setting"
+    ]
+  },
+  {
+    "id": "zak-03",
+    "name": "Zak Bio-Kelp Seaweed Extract",
+    "category": "Bio-Stimulants",
+    "packSize": "1 L / 5 L / 20 L Can",
+    "image": "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=800&q=80",
+    "tagline": "Cold-processed Ascophyllum nodosum marine bio-stimulant",
+    "benefits": [
+      "Enhances crop tolerance against heat and drought stress",
+      "Rich in natural cytokinins, auxins, and amino acids",
+      "Compatible with standard drip and foliar schedules"
+    ]
+  },
+  {
+    "id": "zak-04",
+    "name": "Zak NeemShield Organic Cake",
+    "category": "Organic Inputs",
+    "packSize": "40 kg Woven Sack",
+    "image": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80",
+    "tagline": "Cold-pressed Azadirachtin-rich organic fertilizer & soil conditioner",
+    "benefits": [
+      "Protects roots against soil-borne nematodes & grubs",
+      "Slows nitrogen nitrification for sustained green growth",
+      "Residue-free input suitable for certified organic farms"
+    ]
+  },
+  {
+    "id": "zak-05",
+    "name": "Zak AgroVita Livestock Mineral Premix",
+    "category": "Animal Nutrition",
+    "packSize": "10 kg / 25 kg Kraft Bag",
+    "image": "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=800&q=80",
+    "tagline": "Bio-available macro & trace mineral blend for dairy & poultry",
+    "benefits": [
+      "Supports higher milk yield and shell strength",
+      "Fortified with Vitamins A, D3, E and chelated minerals",
+      "Improves feed conversion ratio and herd immunity"
+    ]
+  },
+  {
+    "id": "zak-06",
+    "name": "Zak AminoBloom 80% Powder",
+    "category": "Bio-Stimulants",
+    "packSize": "1 kg / 25 kg Drum",
+    "image": "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=800&q=80",
+    "tagline": "Enzymatic plant-origin L-Amino Acid nutritional concentrate",
+    "benefits": [
+      "Accelerates recovery after transplanting or hail stress",
+      "Improves fruit size, brix level, and shelf life",
+      "Fully soluble for fertigation and drone spraying"
+    ]
+  }
+]

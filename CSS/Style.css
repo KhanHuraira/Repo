@@ -1,0 +1,627 @@
+:root {
+  /* Logo-Matched Palette */
+  --green-primary: #16651c;
+  --green-dark: #0d3b12;
+  --green-soft: rgba(22, 101, 28, 0.12);
+  --orange-primary: #c84b11;
+  --orange-accent: #e86a17;
+  --orange-soft: rgba(200, 75, 17, 0.12);
+
+  /* Neutrals */
+  --bg-page: #f5f4ef;
+  --text-main: #182219;
+  --text-muted: #526054;
+  --border-subtle: rgba(22, 101, 28, 0.14);
+
+  /* Card Glass Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.82);
+  --glass-blur: blur(16px) saturate(145%);
+
+  /* Floating Nav Glass Tokens */
+  --nav-glass-bg: rgba(232, 242, 233, 0.74);
+  --nav-glass-hover: rgba(255, 255, 255, 0.82);
+  --nav-glass-border: rgba(22, 101, 28, 0.22);
+  --nav-glass-blur: blur(20px) saturate(170%);
+
+  /* Elevation & Radius */
+  --shadow-sm: 0 4px 16px rgba(13, 59, 18, 0.06);
+  --shadow-md: 0 10px 30px rgba(13, 59, 18, 0.09);
+  --shadow-nav: 0 10px 28px rgba(13, 59, 18, 0.16);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(22, 101, 28, 0.1) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(232, 106, 23, 0.09) 0%, transparent 40%),
+    radial-gradient(circle at 50% 88%, rgba(22, 101, 28, 0.08) 0%, transparent 48%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: clip;
+  padding-top: 16px;
+  padding-bottom: 112px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--green-dark);
+  line-height: 1.25;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==================== FLOATING INDEPENDENT TOP BRAND PILL ==================== */
+.topbar {
+  position: sticky;
+  top: 16px;
+  z-index: 40;
+  width: calc(100% - 40px);
+  max-width: 1080px;
+  margin: 0 auto;
+  background: var(--nav-glass-bg);
+  backdrop-filter: var(--nav-glass-blur);
+  -webkit-backdrop-filter: var(--nav-glass-blur);
+  border: 1px solid var(--nav-glass-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-nav), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.topbar-inner {
+  max-width: 100%;
+  height: 66px;
+  padding-block: 8px;
+  padding-inline: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 auto;
+  padding: 2px 6px 2px 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.brand-lockup:hover {
+  opacity: 0.88;
+}
+
+/* Circular Brand Emblem with Brand Border */
+.topbar-logo {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid rgba(22, 101, 28, 0.28);
+  padding: 3px;
+  object-fit: contain;
+  box-shadow: 0 2px 8px rgba(13, 59, 18, 0.1);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.94rem;
+  letter-spacing: 0.02em;
+  color: var(--green-dark);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-tagline {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--orange-primary);
+  line-height: 1.2;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.visitor-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-shrink: 0;
+  max-width: 220px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--green-dark);
+  border: 1px solid rgba(22, 101, 28, 0.18);
+  border-radius: var(--radius-pill);
+  padding-inline: 16px;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(13, 59, 18, 0.06);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.visitor-chip:hover {
+  background: #ffffff;
+}
+
+#visitorGreeting {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visitor-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--orange-primary);
+}
+
+/* ==================== TAB PARENT & DIRECTIONAL SWITCH ANIMATION ==================== */
+.main-viewport {
+  padding-top: 28px;
+  padding-bottom: 44px;
+}
+
+.tab-panel {
+  display: none;
+  padding-bottom: 32px;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: tabSlideNext 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tab-panel.active.slide-prev {
+  animation: tabSlidePrev 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes tabSlideNext {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tabSlidePrev {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Shared Section Headers & Badges */
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.section-header h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  margin-top: 6px;
+}
+
+.section-desc {
+  color: var(--text-muted);
+  max-width: 460px;
+  font-size: 0.95rem;
+}
+
+.eyebrow-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--orange-primary);
+  background: var(--orange-soft);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+
+/* Shared Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--green-primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background: var(--green-dark);
+}
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--orange-primary);
+  border-color: var(--orange-primary);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.btn-text:hover {
+  color: var(--text-main);
+}
+
+/* Shared Forms */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 11px 14px;
+  border: 1px solid rgba(22, 101, 28, 0.16);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--text-main);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--green-primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(22, 101, 28, 0.12);
+}
+
+/* ==================== FLOATING BOTTOM NAV WITH SMOOTH SHIFTING PILL ==================== */
+.bottom-pill-nav {
+  position: fixed;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--nav-glass-bg);
+  backdrop-filter: var(--nav-glass-blur);
+  -webkit-backdrop-filter: var(--nav-glass-blur);
+  border: 1px solid var(--nav-glass-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-nav), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Animated Gliding Pill Background */
+.nav-active-slider {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background: var(--green-primary);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(22, 101, 28, 0.28);
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-pill-btn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--green-dark);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.25s ease, background-color 0.2s ease;
+}
+
+.nav-pill-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  stroke: var(--green-dark);
+  transition: stroke 0.25s ease, transform 0.25s ease;
+}
+
+.nav-pill-btn:not(.active):hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.nav-pill-btn.active {
+  color: #ffffff;
+}
+
+.nav-pill-btn.active svg {
+  stroke: #ffffff;
+  transform: scale(1.04);
+}
+
+/* ==================== FIRST-VISIT GLASS MODAL ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(13, 28, 15, 0.42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-top: 4px solid var(--green-primary);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+}
+
+.modal-logo {
+  height: 64px;
+  margin: 0 auto 14px;
+}
+
+.modal-card h2 {
+  text-align: center;
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.modal-subtext {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* ==================== MOBILE RESPONSIVE SPACING ==================== */
+@media (max-width: 640px) {
+  body {
+    padding-top: 14px;
+    padding-bottom: 120px;
+  }
+
+  .container {
+    padding: 0 14px;
+  }
+
+  .main-viewport {
+    padding-top: 24px;
+    padding-bottom: 48px;
+  }
+
+  .tab-panel {
+    padding-bottom: 36px;
+  }
+
+  .topbar {
+    top: 14px;
+    width: calc(100% - 28px);
+  }
+
+  .topbar-inner {
+    height: 58px;
+    padding-block: 7px;
+    padding-inline: 14px;
+    gap: 10px;
+  }
+
+  .brand-lockup {
+    gap: 9px;
+    padding: 0;
+  }
+
+  .topbar-logo {
+    width: 36px;
+    height: 36px;
+    padding: 2px;
+  }
+
+  .brand-name {
+    font-size: 0.76rem;
+    letter-spacing: 0.01em;
+  }
+
+  .brand-tagline {
+    font-size: 0.65rem;
+    margin-top: 1px;
+  }
+
+  .visitor-chip {
+    height: 38px;
+    max-width: 112px;
+    padding-inline: 12px;
+    font-size: 0.72rem;
+    gap: 6px;
+  }
+
+  .bottom-pill-nav {
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    padding: 7px 10px;
+    gap: 8px;
+  }
+
+  .nav-active-slider {
+    height: 42px;
+  }
+
+  .nav-pill-btn {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+  }
+
+  .nav-pill-btn .nav-label {
+    display: none;
+  }
+
+  .nav-pill-btn.active {
+    width: auto;
+    padding: 0 18px;
+  }
+
+  .nav-pill-btn.active .nav-label {
+    display: inline;
+  }
+}
+
+@media (max-width: 375px) {
+  .topbar-inner {
+    padding-inline: 12px;
+  }
+
+  .brand-name {
+    font-size: 0.71rem;
+  }
+
+  .brand-tagline {
+    display: none;
+  }
+
+  .visitor-chip {
+    max-width: 96px;
+    padding-inline: 10px;
+  }
+}
