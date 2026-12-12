@@ -1,9 +1,135 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const FALLBACK_IMAGE = "Assets/Logo.png";
+
   ZakStorage.initVisitorModal();
   ZakNavigation.init();
   ZakProducts.init();
 
-  // Hero WhatsApp CTA
+  /* ==================== CART DRAWER UI ==================== */
+  const openCartBtn = document.getElementById("openCartBtn");
+  const closeCartBtn = document.getElementById("closeCartBtn");
+  const cartModal = document.getElementById("cartModal");
+  const cartItemsContainer = document.getElementById("cartItemsContainer");
+  const cartDrawerSubtitle = document.getElementById("cartDrawerSubtitle");
+  const cartDrawerFooter = document.getElementById("cartDrawerFooter");
+  const sendCartWhatsappBtn = document.getElementById("sendCartWhatsappBtn");
+
+  function renderCartDrawer() {
+    if (!cartItemsContainer || !cartDrawerSubtitle || !cartDrawerFooter) return;
+
+    const items = ZakStorage.getCart();
+    const totalCount = ZakStorage.getCartCount();
+
+    cartDrawerSubtitle.textContent =
+      totalCount === 1 ? "1 item selected" : `${totalCount} items selected`;
+
+    if (items.length === 0) {
+      cartDrawerFooter.hidden = true;
+      cartItemsContainer.innerHTML = `
+        <div class="cart-empty-state">
+          <h3>Your Inquiry Cart is Empty</h3>
+          <p>Tap any product in our catalog to view details and add items to your inquiry list.</p>
+          <button type="button" id="browseProductsFromCartBtn" class="btn btn-primary">
+            Browse Products
+          </button>
+        </div>`;
+
+      const browseBtn = document.getElementById("browseProductsFromCartBtn");
+      if (browseBtn) {
+        browseBtn.addEventListener("click", () => {
+          closeCartDrawer();
+          ZakNavigation.switchTab("products");
+        });
+      }
+      return;
+    }
+
+    cartDrawerFooter.hidden = false;
+    cartItemsContainer.innerHTML = items
+      .map((item) => {
+        const imgSrc = item.image && item.image.trim() ? item.image.trim() : FALLBACK_IMAGE;
+        const isFallback = imgSrc === FALLBACK_IMAGE;
+
+        return `
+        <div class="cart-item-row">
+          <img
+            src="${imgSrc}"
+            alt="${item.name}"
+            class="cart-item-thumb ${isFallback ? "is-fallback" : ""}"
+            onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}'; this.classList.add('is-fallback');"
+          />
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <span class="cart-item-meta">${item.category} &bull; ${item.packSize}</span>
+            <div class="cart-item-controls">
+              <div class="cart-qty-box">
+                <button type="button" class="cart-qty-btn" data-action="decrease" data-id="${item.id}" aria-label="Decrease quantity">&minus;</button>
+                <span class="cart-qty-num">${item.quantity}</span>
+                <button type="button" class="cart-qty-btn" data-action="increase" data-id="${item.id}" aria-label="Increase quantity">&plus;</button>
+              </div>
+              <button type="button" class="cart-remove-btn" data-action="remove" data-id="${item.id}">
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>`;
+      })
+      .join("");
+
+    cartItemsContainer.querySelectorAll("[data-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const { action, id } = btn.dataset;
+        if (action === "increase") {
+          ZakStorage.updateCartQuantity(id, 1);
+        } else if (action === "decrease") {
+          ZakStorage.updateCartQuantity(id, -1);
+        } else if (action === "remove") {
+          ZakStorage.removeFromCart(id);
+        }
+      });
+    });
+  }
+
+  function openCartDrawer() {
+    if (!cartModal) return;
+    renderCartDrawer();
+    cartModal.hidden = false;
+  }
+
+  function closeCartDrawer() {
+    if (!cartModal) return;
+    cartModal.hidden = true;
+  }
+
+  ZakStorage.onCartChange(renderCartDrawer);
+
+  if (openCartBtn) {
+    openCartBtn.addEventListener("click", openCartDrawer);
+  }
+
+  if (closeCartBtn) {
+    closeCartBtn.addEventListener("click", closeCartDrawer);
+  }
+
+  if (cartModal) {
+    cartModal.addEventListener("click", (e) => {
+      if (e.target === cartModal) closeCartDrawer();
+    });
+  }
+
+  if (sendCartWhatsappBtn) {
+    sendCartWhatsappBtn.addEventListener("click", () => {
+      ZakStorage.sendCartWhatsApp();
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && cartModal && !cartModal.hidden) {
+      closeCartDrawer();
+    }
+  });
+
+  /* ==================== EXISTING WHATSAPP CTAs ==================== */
   const heroWhatsappBtn = document.getElementById("heroWhatsappBtn");
   if (heroWhatsappBtn) {
     heroWhatsappBtn.addEventListener("click", () => {
@@ -11,7 +137,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Contact Tab Form -> WhatsApp Redirect
   const contactForm = document.getElementById("whatsappContactForm");
   if (contactForm) {
     contactForm.addEventListener("submit", (e) => {
@@ -21,7 +146,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const topic = document.getElementById("contactTopic").value;
       const msg = document.getElementById("contactMessage").value.trim();
 
-      // Update stored visitor profile if edited in Contact tab
       if (name && location) {
         ZakStorage.saveVisitor(name, location);
       }
@@ -35,7 +159,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Contact Tab Quick Direct Button
   const quickDirectBtn = document.getElementById("quickDirectWhatsappBtn");
   if (quickDirectBtn) {
     quickDirectBtn.addEventListener("click", () => {
@@ -43,7 +166,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // About Tab WhatsApp CTA
   const aboutWhatsappBtn = document.getElementById("aboutWhatsappBtn");
   if (aboutWhatsappBtn) {
     aboutWhatsappBtn.addEventListener("click", () => {

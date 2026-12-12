@@ -1,24 +1,130 @@
 const ZakProducts = (() => {
-  const FALLBACK_IMAGE = "assets/Logo.PNG";
+  const FALLBACK_IMAGE = "Assets/Logo.png";
   let allProducts = [];
+  let categoryList = [];
   let activeCategory = "All";
   let searchQuery = "";
+  let selectedProduct = null;
+  let selectedQty = 1;
+  let toastTimer = null;
 
   async function init() {
     const grid = document.getElementById("productsGrid");
     if (!grid) return;
 
+    bindDetailModalEvents();
+
     try {
-      const response = await fetch("Data/Products.json");
-      if (!response.ok) throw new Error("Failed to load product catalog.");
-      allProducts = await response.json();
+      const [productsResponse, categoriesResponse] = await Promise.all([
+        fetch("Data/Products.json"),
+        fetch("Data/ProductCategories.json").catch(() => null)
+      ]);
+
+      if (!productsResponse.ok) throw new Error("Failed to load product catalog.");
+      allProducts = await productsResponse.json();
+
+      if (categoriesResponse && categoriesResponse.ok) {
+        const parsedCategories = await categoriesResponse.json();
+        categoryList = Array.isArray(parsedCategories)
+          ? parsedCategories.map((cat) => String(cat).trim()).filter(Boolean)
+          : [];
+      }
+
+      if (categoryList.length === 0) {
+        categoryList = [...new Set(allProducts.map((item) => item.category).filter(Boolean))];
+      }
 
       renderCategoryFilters();
       renderProducts();
       bindSearch();
+      handleSharedProductRoute();
+
+      window.addEventListener("hashchange", handleSharedProductRoute);
     } catch (error) {
       grid.dataset.count = "0";
-      grid.innerHTML = `<div class="empty-state">Unable to load products right now. Please check <code>data/products.json</code>.</div>`;
+      grid.innerHTML = `<div class="empty-state">Unable to load products right now. Please check <code>Data/Products.json</code> and <code>Data/ProductCategories.json</code>.</div>`;
+    }
+  }
+
+  /* ==================== PRODUCT SHARE LINK & DEEP ROUTING ==================== */
+  function buildProductShareUrl(productId) {
+    const baseUrl = `${window.location.origin}${window.location.pathname}`;
+    return `${baseUrl}#products/${encodeURIComponent(productId)}`;
+  }
+
+  function extractSharedProductId() {
+    const hash = window.location.hash || "";
+    const hashMatch = hash.match(/^#products\/([^/?#]+)/i);
+    if (hashMatch && hashMatch[1]) {
+      return decodeURIComponent(hashMatch[1]);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const queryProduct = params.get("product");
+    return queryProduct ? queryProduct.trim() : null;
+  }
+
+  function handleSharedProductRoute() {
+    const sharedId = extractSharedProductId();
+    if (!sharedId) return;
+
+    const matchedProduct = allProducts.find((item) => item.id === sharedId);
+    if (!matchedProduct) return;
+
+    if (typeof ZakNavigation !== "undefined" && ZakNavigation.switchTab) {
+      ZakNavigation.switchTab("products");
+    }
+
+    openProductDetail(matchedProduct.id, false);
+  }
+
+  function showShareToast(message) {
+    const toastEl = document.getElementById("shareToast");
+    if (!toastEl) return;
+
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+    }
+    toastTimer = setTimeout(() => {
+      toastEl.hidden = true;
+      toastTimer = null;
+    }, 2600);
+  }
+
+  async function shareProduct(product) {
+    if (!product) return;
+
+    const shareUrl = buildProductShareUrl(product.id);
+    const shareTitle = `${product.name} | Zak Agro Nutrition`;
+    const shareText = `Check out *${product.name}* (${product.category} — ${product.packSize}) from Zak Agro Nutrition:\n${product.tagline}`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: shareTitle,
+          text: shareText,
+          url: shareUrl
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showShareToast(`Link copied for ${product.name}`);
+    } catch {
+      const tempInput = document.createElement("input");
+      tempInput.value = shareUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showShareToast(`Link copied for ${product.name}`);
     }
   }
 
@@ -26,7 +132,7 @@ const ZakProducts = (() => {
     const filterContainer = document.getElementById("categoryFilters");
     if (!filterContainer) return;
 
-    const categories = ["All", ...new Set(allProducts.map((item) => item.category))];
+    const categories = ["All", ...categoryList];
 
     filterContainer.innerHTML = categories
       .map(
@@ -60,12 +166,136 @@ const ZakProducts = (() => {
     });
   }
 
+  function openProductDetail(productId, syncUrl = true) {
+    const product = allProducts.find((item) => item.id === productId);
+    const modal = document.getElementById("productDetailModal");
+    if (!product || !modal) return;
+
+    selectedProduct = product;
+    selectedQty = 1;
+
+    const imgEl = document.getElementById("detailProductImage");
+    const catEl = document.getElementById("detailProductCategory");
+    const packEl = document.getElementById("detailProductPack");
+    const nameEl = document.getElementById("detailProductName");
+    const taglineEl = document.getElementById("detailProductTagline");
+    const aboutEl = document.getElementById("detailProductAbout");
+    const benefitsEl = document.getElementById("detailProductBenefits");
+    const qtyEl = document.getElementById("detailQtyValue");
+    const addBtn = document.getElementById("detailAddToCartBtn");
+
+    const imgSrc = product.image && product.image.trim() ? product.image.trim() : FALLBACK_IMAGE;
+    imgEl.classList.toggle("is-fallback", imgSrc === FALLBACK_IMAGE);
+    imgEl.onerror = () => {
+      imgEl.onerror = null;
+      imgEl.src = FALLBACK_IMAGE;
+      imgEl.classList.add("is-fallback");
+    };
+    imgEl.src = imgSrc;
+    imgEl.alt = product.name;
+
+    catEl.textContent = product.category;
+    packEl.textContent = `Pack Size: ${product.packSize}`;
+    nameEl.textContent = product.name;
+    taglineEl.textContent = product.tagline;
+
+    const benefitsList = Array.isArray(product.benefits) ? product.benefits : [];
+    aboutEl.textContent =
+      product.description ||
+      `${product.name} is an export-grade ${product.category.toLowerCase()} formulation available in ${product.packSize} packaging. ${product.tagline}.`;
+
+    benefitsEl.innerHTML = benefitsList.map((benefit) => `<li>${benefit}</li>`).join("");
+    qtyEl.textContent = "1";
+    addBtn.textContent = "Add to Cart";
+
+    if (syncUrl && window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", `#products/${encodeURIComponent(product.id)}`);
+    }
+
+    modal.hidden = false;
+  }
+
+  function closeProductDetail() {
+    const modal = document.getElementById("productDetailModal");
+    if (modal) {
+      modal.hidden = true;
+    }
+    selectedProduct = null;
+
+    if (window.location.hash.startsWith("#products/") && window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    }
+  }
+
+  function bindDetailModalEvents() {
+    const modal = document.getElementById("productDetailModal");
+    const closeBtn = document.getElementById("closeProductDetailBtn");
+    const minusBtn = document.getElementById("detailQtyMinus");
+    const plusBtn = document.getElementById("detailQtyPlus");
+    const qtyEl = document.getElementById("detailQtyValue");
+    const addBtn = document.getElementById("detailAddToCartBtn");
+    const shareBtn = document.getElementById("detailShareBtn");
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closeProductDetail);
+    }
+
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeProductDetail();
+      });
+    }
+
+    if (minusBtn && qtyEl) {
+      minusBtn.addEventListener("click", () => {
+        if (selectedQty > 1) {
+          selectedQty -= 1;
+          qtyEl.textContent = String(selectedQty);
+        }
+      });
+    }
+
+    if (plusBtn && qtyEl) {
+      plusBtn.addEventListener("click", () => {
+        selectedQty += 1;
+        qtyEl.textContent = String(selectedQty);
+      });
+    }
+
+    if (addBtn) {
+      addBtn.addEventListener("click", () => {
+        if (!selectedProduct) return;
+        ZakStorage.addToCart(selectedProduct, selectedQty);
+        addBtn.textContent = "Added to Cart ✓";
+        setTimeout(() => {
+          closeProductDetail();
+        }, 420);
+      });
+    }
+
+    if (shareBtn) {
+      shareBtn.addEventListener("click", () => {
+        if (selectedProduct) {
+          shareProduct(selectedProduct);
+        }
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal && !modal.hidden) {
+        closeProductDetail();
+      }
+    });
+  }
+
   function renderProducts() {
     const grid = document.getElementById("productsGrid");
     if (!grid) return;
 
     const filtered = allProducts.filter((product) => {
-      const matchesCategory = activeCategory === "All" || product.category === activeCategory;
+      const matchesCategory =
+        activeCategory === "All" ||
+        String(product.category || "").toLowerCase() === activeCategory.toLowerCase();
       const benefitsText = Array.isArray(product.benefits) ? product.benefits.join(" ") : "";
       const searchableText = `${product.name} ${product.tagline} ${product.category} ${product.packSize} ${benefitsText}`.toLowerCase();
       const matchesQuery = !searchQuery || searchableText.includes(searchQuery);
@@ -86,7 +316,7 @@ const ZakProducts = (() => {
         const benefitsList = Array.isArray(product.benefits) ? product.benefits : [];
 
         return `
-        <article class="product-card">
+        <article class="product-card" data-product-id="${product.id}" tabindex="0" role="button" aria-label="View details for ${product.name}">
           <div>
             <div class="product-image-wrap">
               <img
@@ -97,6 +327,19 @@ const ZakProducts = (() => {
                 onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}'; this.classList.add('is-fallback');"
               />
               <span class="product-category-badge">${product.category}</span>
+              <button
+                type="button"
+                class="product-card-share-btn"
+                data-share-id="${product.id}"
+                aria-label="Share ${product.name}"
+                title="Share product link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" />
+                </svg>
+              </button>
             </div>
 
             <div class="product-body">
@@ -110,25 +353,34 @@ const ZakProducts = (() => {
           </div>
 
           <div class="product-card-footer">
-            <button type="button" class="btn btn-primary btn-full inquire-btn" data-product-id="${product.id}">
-              Inquire on WhatsApp
+            <button type="button" class="btn btn-outline btn-full view-detail-btn" data-product-id="${product.id}">
+              View Details &amp; Add to Cart
             </button>
           </div>
         </article>`;
       })
       .join("");
 
-    grid.querySelectorAll(".inquire-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const product = allProducts.find((item) => item.id === btn.dataset.productId);
-        if (!product) return;
+    grid.querySelectorAll(".product-card-share-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const product = allProducts.find((item) => item.id === btn.dataset.shareId);
+        if (product) {
+          shareProduct(product);
+        }
+      });
+    });
 
-        const message = [
-          `I am interested in *${product.name}* (${product.category} — ${product.packSize}).`,
-          "Please share product specifications, pricing, and availability."
-        ].join("\n");
+    grid.querySelectorAll(".product-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        openProductDetail(card.dataset.productId);
+      });
 
-        ZakStorage.openWhatsApp(message);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openProductDetail(card.dataset.productId);
+        }
       });
     });
   }

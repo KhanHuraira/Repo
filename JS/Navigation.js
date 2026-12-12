@@ -29,7 +29,6 @@ const ZakNavigation = (() => {
     slider.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
 
     if (immediate) {
-      // Force reflow so subsequent transitions animate smoothly
       slider.getBoundingClientRect();
       slider.style.transition = "";
     }
@@ -38,18 +37,24 @@ const ZakNavigation = (() => {
   function switchTab(tabName) {
     const target = VALID_TABS.includes(tabName) ? tabName : "home";
     const nextIndex = VALID_TABS.indexOf(target);
-    if (nextIndex === currentIndex && document.getElementById(`tab-${target}`)?.classList.contains("active")) {
+    const targetPanel = document.getElementById(`tab-${target}`);
+
+    if (!targetPanel) return;
+    if (nextIndex === currentIndex && targetPanel.classList.contains("active")) {
       return;
     }
 
     const directionClass = nextIndex < currentIndex ? "slide-prev" : "slide-next";
     currentIndex = nextIndex;
 
+    // Reset scroll cleanly before horizontal slide so the panel doesn't wobble diagonally
+    if (window.scrollY > 0) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
     document.querySelectorAll(".tab-panel").forEach((panel) => {
-      const isTarget = panel.id === `tab-${target}`;
       panel.classList.remove("active", "slide-prev", "slide-next");
-      if (isTarget) {
-        // Trigger clean keyframe restart
+      if (panel === targetPanel) {
         void panel.offsetWidth;
         panel.classList.add("active", directionClass);
       }
@@ -62,7 +67,6 @@ const ZakNavigation = (() => {
     });
 
     requestAnimationFrame(() => updateSliderPosition(false));
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function init() {
@@ -76,7 +80,6 @@ const ZakNavigation = (() => {
       trigger.addEventListener("click", () => switchTab(trigger.dataset.navTarget));
     });
 
-    // Position initial pill without jump on load & keep aligned on resize
     requestAnimationFrame(() => updateSliderPosition(true));
     window.addEventListener("resize", () => updateSliderPosition(true));
   }

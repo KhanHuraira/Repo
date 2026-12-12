@@ -39,6 +39,68 @@
   font-size: 0.88rem;
 }
 
+/* Direct Action Buttons Stack: WhatsApp -> Mail -> Instagram */
+.contact-action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.contact-action-stack a.btn {
+  text-decoration: none;
+}
+
+.btn-app-icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+/* 1. WhatsApp App Theme */
+.btn-whatsapp {
+  background: #1ea952;
+  color: #ffffff;
+  border-color: #1ea952;
+  box-shadow: 0 4px 14px rgba(30, 169, 82, 0.24);
+}
+
+.btn-whatsapp:hover {
+  background: #178d43;
+  border-color: #178d43;
+}
+
+/* 2. Mail / Gmail App Theme */
+.btn-mail {
+  background: #d93025;
+  color: #ffffff;
+  border-color: #d93025;
+  box-shadow: 0 4px 14px rgba(217, 48, 37, 0.22);
+}
+
+.btn-mail:hover {
+  background: #b8251b;
+  border-color: #b8251b;
+}
+
+/* 3. Instagram App Theme */
+.btn-instagram {
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(220, 39, 67, 0.24);
+}
+
+.btn-instagram:hover {
+  filter: brightness(0.93);
+}
+
 @media (max-width: 780px) {
   .contact-layout {
     grid-template-columns: 1fr;
