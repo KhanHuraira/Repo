@@ -72,7 +72,10 @@ const ZakProducts = (() => {
     if (!matchedProduct) return;
 
     if (typeof ZakNavigation !== "undefined" && ZakNavigation.switchTab) {
-      ZakNavigation.switchTab("products");
+      ZakNavigation.switchTab("products", {
+        syncUrl: false,
+        preserveProductSubroute: true
+      });
     }
 
     openProductDetail(matchedProduct.id, false);
@@ -223,7 +226,7 @@ const ZakProducts = (() => {
     selectedProduct = null;
 
     if (window.location.hash.startsWith("#products/") && window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#products`);
     }
   }
 
