@@ -6,6 +6,54 @@ document.addEventListener("DOMContentLoaded", () => {
   ZakNavigation.init();
   ZakProducts.init();
 
+  /* ==================== BEHIND-THE-GLASS CIRCULAR MOUSE FOLLOWER ==================== */
+  const cursorOrb = document.getElementById("cursorGlowOrb");
+  const supportsFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (cursorOrb && supportsFinePointer && !prefersReducedMotion) {
+    const ORB_HALF = 110;
+    let pointerX = 0;
+    let pointerY = 0;
+    let rafPending = false;
+    let isPointerActive = false;
+
+    function renderOrbPosition() {
+      rafPending = false;
+      cursorOrb.style.transform = `translate3d(${(pointerX - ORB_HALF).toFixed(1)}px, ${(pointerY - ORB_HALF).toFixed(1)}px, 0)`;
+    }
+
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+
+        if (!isPointerActive) {
+          isPointerActive = true;
+          cursorOrb.classList.add("is-visible");
+        }
+
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(renderOrbPosition);
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("mouseleave", () => {
+      isPointerActive = false;
+      cursorOrb.classList.remove("is-visible");
+    });
+
+    window.addEventListener("blur", () => {
+      isPointerActive = false;
+      cursorOrb.classList.remove("is-visible");
+    });
+  }
+
   /* ==================== CART DRAWER & VISITOR DETAILS UI ==================== */
   const openCartBtn = document.getElementById("openCartBtn");
   const closeCartBtn = document.getElementById("closeCartBtn");
@@ -30,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cartItemsContainer.innerHTML = `
         <div class="cart-empty-state">
           <h3>Your Inquiry Cart is Empty</h3>
-          <p>Tap any product in our catalog to view details and add items to your inquiry list.</p>
+          <p>Tap any product in our catalog to select a pack size and add items to your inquiry list.</p>
           <button type="button" id="browseProductsFromCartBtn" class="btn btn-primary">
             Browse Products
           </button>
@@ -51,6 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .map((item) => {
         const imgSrc = item.image && item.image.trim() ? item.image.trim() : FALLBACK_IMAGE;
         const isFallback = imgSrc === FALLBACK_IMAGE;
+        const itemKey = (item.cartKey || item.id).replace(/"/g, "&quot;");
 
         return `
         <div class="cart-item-row">
@@ -65,11 +114,11 @@ document.addEventListener("DOMContentLoaded", () => {
             <span class="cart-item-meta">${item.category} &bull; ${item.packSize}</span>
             <div class="cart-item-controls">
               <div class="cart-qty-box">
-                <button type="button" class="cart-qty-btn" data-action="decrease" data-id="${item.id}" aria-label="Decrease quantity">&minus;</button>
+                <button type="button" class="cart-qty-btn" data-action="decrease" data-key="${itemKey}" aria-label="Decrease quantity">&minus;</button>
                 <span class="cart-qty-num">${item.quantity}</span>
-                <button type="button" class="cart-qty-btn" data-action="increase" data-id="${item.id}" aria-label="Increase quantity">&plus;</button>
+                <button type="button" class="cart-qty-btn" data-action="increase" data-key="${itemKey}" aria-label="Increase quantity">&plus;</button>
               </div>
-              <button type="button" class="cart-remove-btn" data-action="remove" data-id="${item.id}">
+              <button type="button" class="cart-remove-btn" data-action="remove" data-key="${itemKey}">
                 Remove
               </button>
             </div>
@@ -80,13 +129,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     cartItemsContainer.querySelectorAll("[data-action]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const { action, id } = btn.dataset;
+        const { action, key } = btn.dataset;
         if (action === "increase") {
-          ZakStorage.updateCartQuantity(id, 1);
+          ZakStorage.updateCartQuantity(key, 1);
         } else if (action === "decrease") {
-          ZakStorage.updateCartQuantity(id, -1);
+          ZakStorage.updateCartQuantity(key, -1);
         } else if (action === "remove") {
-          ZakStorage.removeFromCart(id);
+          ZakStorage.removeFromCart(key);
         }
       });
     });

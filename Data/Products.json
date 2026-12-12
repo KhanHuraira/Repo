@@ -1,80 +1,261 @@
 [
   {
-    "id": "zak-01",
-    "name": "Affan",
+    "id": "zak-goatpro-grower-pellets",
+    "name": "Zak GoatPro Grower Pellets",
     "category": "Feed",
-    "packSize": "25 kg HDPE Bag",
-    "image": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=800&q=80",
-    "tagline": "High-potency nutritional feed supplement for daily livestock vitality",
+    "size": [
+      "5 kg",
+      "10 kg",
+      "25 kg",
+      "50 kg"
+    ],
+    "image": "https://images.pexels.com/photos/144240/goat-lamb-little-grass-144240.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "tagline": "High-protein pelleted ration formulated for rapid weight gain in goats & kids",
+    "description": "Zak GoatPro Grower Pellets are steam-conditioned, dust-free nutritional pellets fortified with bypass protein, cereal grains, and chelated minerals to accelerate daily weight gain and muscle development in growing goats.",
     "benefits": [
-      "Increases nutrient absorption & daily feed efficiency",
-      "Supports healthy digestion and sustained energy",
-      "100% balanced slow-release nutritional formulation"
+      "18% crude protein formula for healthy frame and muscle growth",
+      "Steam-pelleted to prevent selective feeding and reduce wastage",
+      "Enriched with yeast culture for superior rumen fermentation"
     ]
   },
   {
-    "id": "zak-02",
-    "name": "Zak NutriMax Chelated Micro-Mix",
-    "category": "Powder",
-    "packSize": "1 kg / 5 kg Foil Pouch",
-    "image": "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=800&q=80",
-    "tagline": "Balanced EDTA chelated Zinc, Iron, Manganese & Boron formula",
+    "id": "zak-bakri-shakti-finisher",
+    "name": "Zak Bakri Shakti Finisher Feed",
+    "category": "Feed",
+    "size": [
+      "10 kg",
+      "25 kg",
+      "50 kg"
+    ],
+    "image": "https://images.pexels.com/photos/36574335/pexels-photo-36574335.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "tagline": "Energy-dense conditioning concentrate for prime body weight and coat shine",
+    "description": "Zak Bakri Shakti Finisher Feed combines digestible energy grains, oilseed meals, and essential amino acids to maximize meat yield, carcass quality, and natural coat luster before market readiness.",
     "benefits": [
-      "Prevents chlorosis and micronutrient deficiencies",
-      "Rapid foliar absorption with zero leaf burn",
-      "Boosts flowering and uniform fruit setting"
+      "High-energy grain blend boosts daily weight gain and carcass dressing",
+      "Supports glossy coat texture and strong hoof integrity",
+      "Balanced fiber-to-starch ratio prevents acidosis during intensive feeding"
     ]
   },
   {
-    "id": "zak-03",
-    "name": "Zak Bio-Kelp Seaweed Extract",
+    "id": "zak-dairygoat-lactation-mix",
+    "name": "Zak DairyGoat Lactation Mash",
+    "category": "Feed",
+    "size": [
+      "5 kg",
+      "25 kg",
+      "50 kg"
+    ],
+    "image": "https://images.pexels.com/photos/38947256/pexels-photo-38947256.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "tagline": "Bypass-protein and calcium-balanced ration for high-yielding dairy goats",
+    "description": "Tailored for lactating does, Zak DairyGoat Lactation Mash sustains peak milk production and butterfat levels while protecting postpartum body condition and reproductive health.",
+    "benefits": [
+      "Increases daily milk yield and butterfat percentage naturally",
+      "Fortified with bio-available Calcium, Phosphorus & Vitamin E",
+      "Supports faster postpartum recovery and steady appetite"
+    ]
+  },
+  {
+    "id": "zak-alfalfa-fiber-cubes",
+    "name": "Zak Nutri-Alfalfa Forage Cubes",
+    "category": "Feed",
+    "size": [
+      "5 kg",
+      "15 kg",
+      "30 kg"
+    ],
+    "image": "https://images.pexels.com/photos/6104221/pexels-photo-6104221.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "tagline": "Sun-cured compressed legume roughage for year-round digestive health",
+    "description": "Zak Nutri-Alfalfa Forage Cubes deliver consistent, high-fiber legume nutrition when green pasture is scarce, keeping rumen motility active in goats, sheep, and dairy cattle.",
+    "benefits": [
+      "Rich in natural digestible fiber and plant-sourced protein",
+      "Low-moisture cube format stores cleanly without mold risk",
+      "Ideal dry-season roughage supplement for stall-fed herds"
+    ]
+  },
+  {
+    "id": "zak-multigrain-calf-starter",
+    "name": "Zak MultiGrain Kid & Calf Starter",
+    "category": "Feed",
+    "size": [
+      "2 kg",
+      "5 kg",
+      "10 kg",
+      "25 kg"
+    ],
+    "image": "https://images.pexels.com/photos/7420514/pexels-photo-7420514.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "tagline": "Palatable early-weaning grain and probiotic starter for young livestock",
+    "description": "Formulated for early rumen development in young goat kids, lambs, and calves, Zak MultiGrain Starter pairs toasted cereals with gut-friendly probiotics for smooth weaning transitions.",
+    "benefits": [
+      "Accelerates early rumen papillae growth and dry-feed intake",
+      "Contains live probiotics to reduce weaning stress and scours",
+      "Highly palatable roasted grain aroma encourages quick acceptance"
+    ]
+  },
+  {
+    "id": "zak-livoguard-herbal-tonic",
+    "name": "Zak LivoGuard Herbal Liver Tonic",
     "category": "Tonics",
-    "packSize": "1 L / 5 L / 20 L Can",
-    "image": "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=800&q=80",
-    "tagline": "Cold-processed Ascophyllum nodosum liquid growth tonic",
+    "size": [
+      "250 ml",
+      "500 ml",
+      "1000 ml",
+      "5 L"
+    ],
+    "image": "https://images.pexels.com/photos/35909808/pexels-photo-35909808.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "tagline": "Concentrated hepatoprotective & appetite-stimulating liquid tonic",
+    "description": "Zak LivoGuard blends standardized liver-protective botanical extracts with Choline Chloride and Vitamin B12 to regenerate liver function, boost feed intake, and improve nutrient metabolism.",
     "benefits": [
-      "Enhances tolerance against heat and drought stress",
-      "Rich in natural cytokinins, auxins, and amino acids",
-      "Compatible with standard drip and foliar schedules"
+      "Restores sluggish appetite after deworming or antibiotic courses",
+      "Improves fat metabolism and overall feed conversion efficiency",
+      "Easy oral dosing via drinking water or top-dressed on feed"
     ]
   },
   {
-    "id": "zak-04",
-    "name": "Zak NeemShield Organic Cake",
-    "category": "Feed",
-    "packSize": "40 kg Woven Sack",
-    "image": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80",
-    "tagline": "Cold-pressed Azadirachtin-rich organic nutrition & soil conditioner",
+    "id": "zak-vitaboost-amino-liquid",
+    "name": "Zak VitaBoost Multi-Vitamin & Amino Tonic",
+    "category": "Tonics",
+    "size": [
+      "250 ml",
+      "500 ml",
+      "1000 ml",
+      "5 L"
+    ],
+    "image": "https://images.pexels.com/photos/40557480/pexels-photo-40557480.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "tagline": "Rapid-absorption liquid Vitamin A, D3, E, H & essential amino acid booster",
+    "description": "Zak VitaBoost delivers water-miscible vitamins and L-form amino acids designed to combat heat stress, vaccination fatigue, and nutritional deficiencies across goats, cattle, and poultry.",
     "benefits": [
-      "Protects roots against soil-borne nematodes & grubs",
-      "Slows nitrogen nitrification for sustained green growth",
-      "Residue-free input suitable for certified organic farms"
+      "High-bioavailability liquid vitamins for fast immune support",
+      "Prevents heat stress drop in weight gain and milk production",
+      "Promotes udder health, skin elasticity, and strong immunity"
     ]
   },
   {
-    "id": "zak-05",
-    "name": "Zak AgroVita Mineral Salt Block",
+    "id": "zak-calci-gel-tonic",
+    "name": "Zak CalciPlus Ionic Liquid Supplement",
+    "category": "Tonics",
+    "size": [
+      "500 ml",
+      "1000 ml",
+      "5 L"
+    ],
+    "image": "https://images.pexels.com/photos/20140024/pexels-photo-20140024.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "tagline": "Chelated liquid Calcium, Phosphorus, Magnesium & Vitamin D3 suspension",
+    "description": "Zak CalciPlus provides rapid ionic calcium absorption to support late-pregnancy demands, prevent milk fever, and sustain high lactation output without digestive irritation.",
+    "benefits": [
+      "Balanced 2:1 Calcium-to-Phosphorus ratio with Vitamin D3",
+      "Supports strong skeletal growth in pregnant and lactating stock",
+      "Smooth, non-chalky suspension mixes effortlessly with water or mash"
+    ]
+  },
+  {
+    "id": "zak-himalayan-mineral-lick",
+    "name": "Zak Himalayan Pink Mineral Salt Block",
     "category": "Salt blocks",
-    "packSize": "2 kg / 5 kg Pressed Block",
-    "image": "https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=800&q=80",
-    "tagline": "Compressed macro & trace mineral lick block for dairy, goat & livestock",
+    "size": [
+      "2 qty",
+      "5 qty",
+      "10 qty"
+    ],
+    "image": "https://images.pexels.com/photos/39261859/pexels-photo-39261859.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "tagline": "Natural rock salt lick block rich in 84+ bio-available trace minerals",
+    "description": "Hand-cut and hydraulic-pressed Himalayan pink rock salt blocks featuring a central hanging hole, encouraging natural licking behavior, electrolyte balance, and healthy water consumption.",
     "benefits": [
-      "Supports higher milk yield and bone strength",
-      "Fortified with essential electrolytes and chelated trace minerals",
-      "Weather-resistant block for steady self-regulated intake"
+      "Contains natural Iron, Potassium, Magnesium & Sodium electrolytes",
+      "Pre-drilled center hole for easy rope or bracket mounting in pens",
+      "Dense crystal structure resists rain and humidity crumbling"
     ]
   },
   {
-    "id": "zak-06",
-    "name": "Zak AminoBloom 80% Powder",
-    "category": "Powder",
-    "packSize": "1 kg / 25 kg Drum",
-    "image": "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=800&q=80",
-    "tagline": "Enzymatic plant-origin L-Amino Acid nutritional concentrate",
+    "id": "zak-chelated-trace-block",
+    "name": "Zak TraceMin Pressed Salt & Mineral Block",
+    "category": "Salt blocks",
+    "size": [
+      "2 qty",
+      "4 qty",
+      "8 qty"
+    ],
+    "image": "https://images.pexels.com/photos/2624400/pexels-photo-2624400.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "tagline": "Fortified Zinc, Copper, Cobalt & Selenium compressed lick block",
+    "description": "Zak TraceMin Compressed Salt Blocks combine purified vacuum salt with chelated trace minerals to prevent pica, wool/hair loss, and mineral-related fertility issues in goats and sheep.",
     "benefits": [
-      "Accelerates recovery after transplanting or hail stress",
-      "Improves fruit size, brix level, and shelf life",
-      "Fully soluble for fertigation and drone spraying"
+      "Fortified with Zinc, Copper, Manganese, Iodine & Selenium",
+      "Eliminates soil-licking and mineral deficiency behaviors",
+      "Weather-hardened compression ensures slow, controlled intake"
+    ]
+  },
+  {
+    "id": "zak-molasses-energy-lick",
+    "name": "Zak MolaBlock Urea-Molasses Lick Brick",
+    "category": "Salt blocks",
+    "size": [
+      "2 qty",
+      "5 qty",
+      "10 qty"
+    ],
+    "image": "https://images.pexels.com/photos/28120893/pexels-photo-28120893.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "tagline": "High-energy molasses, salt & bypass-mineral solid nutrition block",
+    "description": "Zak MolaBlock provides slow-release fermentable energy, essential salts, and rumen-stimulating minerals to help grazing goats and cattle digest dry crop residues efficiently.",
+    "benefits": [
+      "Boosts rumen microbes to unlock energy from dry straw and hay",
+      "Rich molasses palatability ensures steady self-regulated licking",
+      "Supports body condition during dry summer and winter grazing"
+    ]
+  },
+  {
+    "id": "zak-chelated-minmix-powder",
+    "name": "Zak ChelaMin Gold Mineral Mixture Powder",
+    "category": "Powder",
+    "size": [
+      "500 g",
+      "1 kg",
+      "5 kg",
+      "25 kg"
+    ],
+    "image": "https://images.pexels.com/photos/8282240/pexels-photo-8282240.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "tagline": "Area-specific chelated macro & trace mineral premix powder",
+    "description": "Zak ChelaMin Gold is a glycinate-chelated mineral and vitamin premix engineered for superior intestinal absorption, supporting timely heat cycles, conception rates, and growth in goats and dairy animals.",
+    "benefits": [
+      "100% chelated Zinc, Copper, Manganese & Chromium for max uptake",
+      "Improves reproductive cyclicity, conception rate, and kid vigor",
+      "Free-flowing micro-fine powder blends uniformly into daily rations"
+    ]
+  },
+  {
+    "id": "zak-rumen-probiotic-powder",
+    "name": "Zak RumenFlora Probiotic & Buffer Powder",
+    "category": "Powder",
+    "size": [
+      "250 g",
+      "500 g",
+      "1 kg",
+      "5 kg"
+    ],
+    "image": "https://images.pexels.com/photos/6287223/pexels-photo-6287223.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "tagline": "Live Saccharomyces yeast, digestive enzymes & rumen pH stabilizer",
+    "description": "Zak RumenFlora combines live yeast cultures, multi-enzymes, and natural rumen buffers to prevent bloating, indigestion, and acidosis during high-grain feeding.",
+    "benefits": [
+      "Stabilizes rumen pH and prevents grain-overload bloating",
+      "Enhances fiber and starch breakdown with targeted enzymes",
+      "Restores healthy gut microflora quickly during feed transitions"
+    ]
+  },
+  {
+    "id": "zak-electrolytes-antistress-powder",
+    "name": "Zak ElectroCool Anti-Stress & Hydration Powder",
+    "category": "Powder",
+    "size": [
+      "250 g",
+      "500 g",
+      "1 kg",
+      "5 kg"
+    ],
+    "image": "https://images.pexels.com/photos/30580656/pexels-photo-30580656.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "tagline": "Instant-dissolving electrolytes, Vitamin C & Betaine hydration formula",
+    "description": "Zak ElectroCool replenishes critical sodium, potassium, and chloride ions alongside natural Betaine and Vitamin C to protect livestock from transport fatigue, dehydration, and extreme summer heat.",
+    "benefits": [
+      "Rapidly restores electrolyte balance and cellular hydration",
+      "Reduces transport shrinkage and summer heat-stress mortality",
+      "100% water-soluble crystalline powder leaves zero residue"
     ]
   }
 ]

@@ -132,20 +132,36 @@ const ZakStorage = (() => {
     cartListeners.forEach((listener) => listener(items));
   }
 
+  function resolveItemSize(product) {
+    if (product.selectedSize && String(product.selectedSize).trim()) {
+      return String(product.selectedSize).trim();
+    }
+    if (Array.isArray(product.size) && product.size.length > 0) {
+      return String(product.size[0]).trim();
+    }
+    if (product.packSize && String(product.packSize).trim()) {
+      return String(product.packSize).trim();
+    }
+    return "Standard Pack";
+  }
+
   function addToCart(product, quantity = 1) {
     if (!product || !product.id) return;
     const qtyToAdd = Math.max(1, parseInt(quantity, 10) || 1);
+    const chosenSize = resolveItemSize(product);
+    const cartKey = `${product.id}::${chosenSize}`;
     const cart = getCart();
-    const existingIndex = cart.findIndex((item) => item.id === product.id);
+    const existingIndex = cart.findIndex((item) => (item.cartKey || item.id) === cartKey);
 
     if (existingIndex > -1) {
       cart[existingIndex].quantity += qtyToAdd;
     } else {
       cart.push({
+        cartKey,
         id: product.id,
         name: product.name,
         category: product.category,
-        packSize: product.packSize,
+        packSize: chosenSize,
         image: product.image || "Assets/Logo.png",
         quantity: qtyToAdd
       });
@@ -154,9 +170,9 @@ const ZakStorage = (() => {
     saveCart(cart);
   }
 
-  function updateCartQuantity(productId, delta) {
+  function updateCartQuantity(itemKey, delta) {
     const cart = getCart();
-    const index = cart.findIndex((item) => item.id === productId);
+    const index = cart.findIndex((item) => (item.cartKey || item.id) === itemKey);
     if (index === -1) return;
 
     const nextQty = cart[index].quantity + delta;
@@ -169,8 +185,8 @@ const ZakStorage = (() => {
     saveCart(cart);
   }
 
-  function removeFromCart(productId) {
-    const updated = getCart().filter((item) => item.id !== productId);
+  function removeFromCart(itemKey) {
+    const updated = getCart().filter((item) => (item.cartKey || item.id) !== itemKey);
     saveCart(updated);
   }
 
@@ -231,7 +247,7 @@ const ZakStorage = (() => {
 
     const itemLines = cart.map(
       (item, index) =>
-        `${index + 1}. *${item.name}* (${item.category} — ${item.packSize}) × *Qty: ${item.quantity}*`
+        `${index + 1}. *${item.name}* (${item.category} — *${item.packSize}*) × *Qty: ${item.quantity}*`
     );
 
     const message = [

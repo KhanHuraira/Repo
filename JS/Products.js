@@ -5,9 +5,24 @@ const ZakProducts = (() => {
   let activeCategory = "All";
   let searchQuery = "";
   let selectedProduct = null;
+  let selectedSize = "";
   let selectedQty = 1;
   let toastTimer = null;
   let closeAnimTimer = null;
+
+  function getProductSizes(product) {
+    if (!product) return [];
+    if (Array.isArray(product.size)) {
+      return product.size.map((s) => String(s).trim()).filter(Boolean);
+    }
+    if (Array.isArray(product.sizes)) {
+      return product.sizes.map((s) => String(s).trim()).filter(Boolean);
+    }
+    if (product.packSize && String(product.packSize).trim()) {
+      return [String(product.packSize).trim()];
+    }
+    return [];
+  }
 
   async function init() {
     const grid = document.getElementById("productsGrid");
@@ -102,9 +117,11 @@ const ZakProducts = (() => {
   async function shareProduct(product) {
     if (!product) return;
 
+    const sizes = getProductSizes(product);
+    const sizeText = sizes.length > 0 ? ` — ${sizes.join(", ")}` : "";
     const shareUrl = buildProductShareUrl(product.id);
     const shareTitle = `${product.name} | Zak Agro Nutrition`;
-    const shareText = `Check out *${product.name}* (${product.category} — ${product.packSize}) from Zak Agro Nutrition:\n${product.tagline}`;
+    const shareText = `Check out *${product.name}* (${product.category}${sizeText}) from Zak Agro Nutrition:\n${product.tagline}`;
 
     if (navigator.share) {
       try {
@@ -171,6 +188,48 @@ const ZakProducts = (() => {
     });
   }
 
+  function renderSizeRadios(sizes) {
+    const sizeBlock = document.getElementById("detailSizeBlock");
+    const sizeGroup = document.getElementById("detailSizeOptions");
+    if (!sizeBlock || !sizeGroup) return;
+
+    if (!sizes || sizes.length === 0) {
+      sizeBlock.hidden = true;
+      sizeGroup.innerHTML = "";
+      selectedSize = "";
+      return;
+    }
+
+    sizeBlock.hidden = false;
+    selectedSize = sizes[0];
+
+    sizeGroup.innerHTML = sizes
+      .map((sizeLabel, index) => {
+        const isChecked = index === 0;
+        const safeValue = sizeLabel.replace(/"/g, "&quot;");
+        return `
+          <label class="size-radio-option ${isChecked ? "selected" : ""}">
+            <input
+              type="radio"
+              name="detailProductSize"
+              value="${safeValue}"
+              ${isChecked ? "checked" : ""}
+            />
+            <span>${sizeLabel}</span>
+          </label>`;
+      })
+      .join("");
+
+    sizeGroup.querySelectorAll('input[name="detailProductSize"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        selectedSize = radio.value;
+        sizeGroup.querySelectorAll(".size-radio-option").forEach((opt) => {
+          opt.classList.toggle("selected", opt.contains(radio) && radio.checked);
+        });
+      });
+    });
+  }
+
   function setModalZoomOrigin(modal, sourceEl) {
     if (!modal) return;
 
@@ -214,7 +273,6 @@ const ZakProducts = (() => {
 
     const imgEl = document.getElementById("detailProductImage");
     const catEl = document.getElementById("detailProductCategory");
-    const packEl = document.getElementById("detailProductPack");
     const nameEl = document.getElementById("detailProductName");
     const taglineEl = document.getElementById("detailProductTagline");
     const aboutEl = document.getElementById("detailProductAbout");
@@ -234,14 +292,17 @@ const ZakProducts = (() => {
     imgEl.alt = product.name;
 
     catEl.textContent = product.category;
-    packEl.textContent = `Pack Size: ${product.packSize}`;
     nameEl.textContent = product.name;
     taglineEl.textContent = product.tagline;
 
+    const sizes = getProductSizes(product);
+    renderSizeRadios(sizes);
+
     const benefitsList = Array.isArray(product.benefits) ? product.benefits : [];
+    const packSummary = sizes.length > 0 ? ` available in ${sizes.join(", ")} packs` : "";
     aboutEl.textContent =
       product.description ||
-      `${product.name} is an export-grade ${product.category.toLowerCase()} formulation available in ${product.packSize} packaging. ${product.tagline}.`;
+      `${product.name} is an export-grade ${product.category.toLowerCase()} formulation${packSummary}. ${product.tagline}.`;
 
     benefitsEl.innerHTML = benefitsList.map((benefit) => `<li>${benefit}</li>`).join("");
     qtyEl.textContent = "1";
@@ -287,6 +348,7 @@ const ZakProducts = (() => {
       modal.hidden = true;
       modal.classList.remove("is-closing");
       selectedProduct = null;
+      selectedSize = "";
       closeAnimTimer = null;
     }, 350);
   }
@@ -329,7 +391,14 @@ const ZakProducts = (() => {
     if (addBtn) {
       addBtn.addEventListener("click", () => {
         if (!selectedProduct) return;
-        ZakStorage.addToCart(selectedProduct, selectedQty);
+        const chosenSize = selectedSize || getProductSizes(selectedProduct)[0] || "Standard Pack";
+        ZakStorage.addToCart(
+          {
+            ...selectedProduct,
+            selectedSize: chosenSize
+          },
+          selectedQty
+        );
         addBtn.textContent = "Added to Cart ✓";
         setTimeout(() => {
           closeProductDetail();
@@ -361,7 +430,8 @@ const ZakProducts = (() => {
         activeCategory === "All" ||
         String(product.category || "").toLowerCase() === activeCategory.toLowerCase();
       const benefitsText = Array.isArray(product.benefits) ? product.benefits.join(" ") : "";
-      const searchableText = `${product.name} ${product.tagline} ${product.category} ${product.packSize} ${benefitsText}`.toLowerCase();
+      const sizesText = getProductSizes(product).join(" ");
+      const searchableText = `${product.name} ${product.tagline} ${product.category} ${sizesText} ${benefitsText}`.toLowerCase();
       const matchesQuery = !searchQuery || searchableText.includes(searchQuery);
       return matchesCategory && matchesQuery;
     });
@@ -377,7 +447,6 @@ const ZakProducts = (() => {
       .map((product) => {
         const imgSrc = product.image && product.image.trim() ? product.image.trim() : FALLBACK_IMAGE;
         const isInitialFallback = imgSrc === FALLBACK_IMAGE;
-        const benefitsList = Array.isArray(product.benefits) ? product.benefits : [];
 
         return `
         <article class="product-card" data-product-id="${product.id}" tabindex="0" role="button" aria-label="View details for ${product.name}">
@@ -407,12 +476,8 @@ const ZakProducts = (() => {
             </div>
 
             <div class="product-body">
-              <span class="product-pack">${product.packSize}</span>
               <h3>${product.name}</h3>
               <p class="product-tagline">${product.tagline}</p>
-              <ul class="product-benefits">
-                ${benefitsList.map((benefit) => `<li>${benefit}</li>`).join("")}
-              </ul>
             </div>
           </div>
 
