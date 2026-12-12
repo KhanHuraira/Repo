@@ -1,5 +1,5 @@
 const ZakProducts = (() => {
-  const FALLBACK_IMAGE = "assets/logo.png";
+  const FALLBACK_IMAGE = "assets/Logo.PNG";
   let allProducts = [];
   let activeCategory = "All";
   let searchQuery = "";
