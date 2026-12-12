@@ -125,7 +125,7 @@ body {
   min-height: 100vh;
   overflow-x: clip;
   padding-top: 16px;
-  padding-bottom: 112px;
+  padding-bottom: 76px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -296,13 +296,13 @@ img {
 
 /* ==================== TAB PARENT & SMOOTH DIRECTIONAL SLIDE ==================== */
 .main-viewport {
-  padding-top: 28px;
-  padding-bottom: 44px;
+  padding-top: 24px;
+  padding-bottom: 16px;
 }
 
 .tab-panel {
   display: none;
-  padding-bottom: 32px;
+  padding-bottom: 12px;
   will-change: transform, opacity;
 }
 
@@ -865,7 +865,7 @@ img {
 @media (max-width: 640px) {
   body {
     padding-top: 14px;
-    padding-bottom: 120px;
+    padding-bottom: 82px;
   }
 
   .container {
@@ -873,12 +873,12 @@ img {
   }
 
   .main-viewport {
-    padding-top: 24px;
-    padding-bottom: 48px;
+    padding-top: 20px;
+    padding-bottom: 16px;
   }
 
   .tab-panel {
-    padding-bottom: 36px;
+    padding-bottom: 12px;
   }
 
   .topbar {
