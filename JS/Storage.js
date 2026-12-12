@@ -70,7 +70,7 @@ const ZakStorage = (() => {
         name: product.name,
         category: product.category,
         packSize: product.packSize,
-        image: product.image || "Assets/Logo.png",
+        image: product.image || "Assets/Logo.PNG",
         quantity: qtyToAdd
       });
     }
