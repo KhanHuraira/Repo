@@ -152,13 +152,52 @@
             At <strong>Zak Agro Nutrition</strong>, we supply high-efficacy crop nutrients, organic soil enhancers, and
             balanced agro-feed formulations trusted by distributors and growers worldwide.
           </p>
+
           <div class="hero-actions">
+            <!-- 1. Products Catalog -->
             <button type="button" class="btn btn-primary" data-nav-target="products">
-              Explore Product Catalog
+              <svg class="btn-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+              <span>Explore Product Catalog</span>
             </button>
-            <button type="button" class="btn btn-outline" id="heroWhatsappBtn">
-              Connect on WhatsApp
+
+            <!-- 2. WhatsApp -->
+            <button type="button" class="btn btn-whatsapp" id="heroWhatsappBtn">
+              <svg class="btn-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+              </svg>
+              <span>Connect on WhatsApp</span>
             </button>
+
+            <!-- 3. Mail -->
+            <a href="mailto:sales@zakagronutrition.com?subject=Product%20%26%20Export%20Inquiry%20-%20Zak%20Agro%20Nutrition"
+              class="btn btn-mail">
+              <svg class="btn-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+              <span>Send Us an Email</span>
+            </a>
+
+            <!-- 4. Instagram (Highlighted) -->
+            <a href="https://www.instagram.com/zakagronutrition/" target="_blank" rel="noopener noreferrer"
+              class="btn btn-instagram hero-insta-highlight">
+              <svg class="btn-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span>Follow on Instagram</span>
+            </a>
           </div>
         </div>
 
@@ -497,6 +536,15 @@
         </button>
       </div>
 
+      <!-- Manage Visitor Name & Location Bar inside Cart -->
+      <div class="cart-visitor-bar">
+        <span class="cart-visitor-label">Inquiry Details</span>
+        <button type="button" id="editVisitorBtn" class="visitor-chip" title="Update your name &amp; location">
+          <span class="visitor-dot"></span>
+          <span id="visitorGreeting">Set Name &amp; Location</span>
+        </button>
+      </div>
+
       <div id="cartItemsContainer" class="cart-items-list">
         <!-- Saved cart items rendered dynamically by JS/App.js -->
       </div>
@@ -514,14 +562,19 @@
     </aside>
   </div>
 
-  <!-- First-Visit Customer Welcome Modal -->
+  <!-- Customer Details Modal (Shown only when sending Cart inquiry without saved details, or via Cart button) -->
   <div id="visitorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="visitorModalTitle"
     hidden>
     <div class="modal-card">
+      <button type="button" id="closeVisitorModalBtn" class="modal-close-btn" aria-label="Close details form">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
       <img src="Assets/Logo.png" alt="Zak Agro Nutrition" class="modal-logo" width="64" height="64" />
-      <h2 id="visitorModalTitle">Welcome to Zak Agro Nutrition</h2>
+      <h2 id="visitorModalTitle">Your Inquiry Details</h2>
       <p class="modal-subtext">
-        Tell us your name and location once so we can personalize your product inquiries on WhatsApp.
+        Add your name and location once so we can personalize your product inquiries on WhatsApp.
       </p>
 
       <form id="visitorForm">
@@ -536,7 +589,7 @@
         </div>
 
         <div class="modal-actions">
-          <button type="submit" class="btn btn-primary btn-full">Continue to Catalog</button>
+          <button type="submit" id="saveVisitorSubmitBtn" class="btn btn-primary btn-full">Save Details</button>
           <button type="button" id="skipVisitorBtn" class="btn-text">Skip for now</button>
         </div>
       </form>
@@ -548,11 +601,7 @@
     Link copied to clipboard
   </div>
 
-  <script>
-
-    console.log(13);
-
-  </script>
+  <script>console.log(14);</script>
 
   <!-- Scripts Separated by Responsibility -->
   <script src="JS/Storage.js"></script>

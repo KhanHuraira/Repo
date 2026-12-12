@@ -5,9 +5,10 @@ document.addEventListener("DOMContentLoaded", () => {
   ZakNavigation.init();
   ZakProducts.init();
 
-  /* ==================== CART DRAWER UI ==================== */
+  /* ==================== CART DRAWER & VISITOR DETAILS UI ==================== */
   const openCartBtn = document.getElementById("openCartBtn");
   const closeCartBtn = document.getElementById("closeCartBtn");
+  const editVisitorBtn = document.getElementById("editVisitorBtn");
   const cartModal = document.getElementById("cartModal");
   const cartItemsContainer = document.getElementById("cartItemsContainer");
   const cartDrawerSubtitle = document.getElementById("cartDrawerSubtitle");
@@ -111,6 +112,12 @@ document.addEventListener("DOMContentLoaded", () => {
     closeCartBtn.addEventListener("click", closeCartDrawer);
   }
 
+  if (editVisitorBtn) {
+    editVisitorBtn.addEventListener("click", () => {
+      ZakStorage.openVisitorModal({ isCartInquiry: false });
+    });
+  }
+
   if (cartModal) {
     cartModal.addEventListener("click", (e) => {
       if (e.target === cartModal) closeCartDrawer();
@@ -124,7 +131,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && cartModal && !cartModal.hidden) {
+    const visitorModal = document.getElementById("visitorModal");
+    if (e.key === "Escape" && cartModal && !cartModal.hidden && (!visitorModal || visitorModal.hidden)) {
       closeCartDrawer();
     }
   });

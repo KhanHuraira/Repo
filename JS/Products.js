@@ -7,6 +7,7 @@ const ZakProducts = (() => {
   let selectedProduct = null;
   let selectedQty = 1;
   let toastTimer = null;
+  let closeAnimTimer = null;
 
   async function init() {
     const grid = document.getElementById("productsGrid");
@@ -78,7 +79,8 @@ const ZakProducts = (() => {
       });
     }
 
-    openProductDetail(matchedProduct.id, false);
+    const sourceCard = document.querySelector(`.product-card[data-product-id="${CSS.escape(matchedProduct.id)}"]`);
+    openProductDetail(matchedProduct.id, false, sourceCard);
   }
 
   function showShareToast(message) {
@@ -169,10 +171,43 @@ const ZakProducts = (() => {
     });
   }
 
-  function openProductDetail(productId, syncUrl = true) {
+  function setModalZoomOrigin(modal, sourceEl) {
+    if (!modal) return;
+
+    if (sourceEl && typeof sourceEl.getBoundingClientRect === "function") {
+      const rect = sourceEl.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const viewportCenterX = window.innerWidth / 2;
+        const viewportCenterY = window.innerHeight / 2;
+        const cardCenterX = rect.left + rect.width / 2;
+        const cardCenterY = rect.top + rect.height / 2;
+
+        const offsetX = Math.round(cardCenterX - viewportCenterX);
+        const offsetY = Math.round(cardCenterY - viewportCenterY);
+        const targetWidth = Math.min(560, window.innerWidth - 40);
+        const scaleRatio = Math.max(0.55, Math.min(0.92, rect.width / targetWidth));
+
+        modal.style.setProperty("--zoom-from-x", `${offsetX}px`);
+        modal.style.setProperty("--zoom-from-y", `${offsetY}px`);
+        modal.style.setProperty("--zoom-from-scale", scaleRatio.toFixed(3));
+        return;
+      }
+    }
+
+    modal.style.setProperty("--zoom-from-x", "0px");
+    modal.style.setProperty("--zoom-from-y", "18px");
+    modal.style.setProperty("--zoom-from-scale", "0.86");
+  }
+
+  function openProductDetail(productId, syncUrl = true, sourceCardEl = null) {
     const product = allProducts.find((item) => item.id === productId);
     const modal = document.getElementById("productDetailModal");
     if (!product || !modal) return;
+
+    if (closeAnimTimer) {
+      clearTimeout(closeAnimTimer);
+      closeAnimTimer = null;
+    }
 
     selectedProduct = product;
     selectedQty = 1;
@@ -186,6 +221,7 @@ const ZakProducts = (() => {
     const benefitsEl = document.getElementById("detailProductBenefits");
     const qtyEl = document.getElementById("detailQtyValue");
     const addBtn = document.getElementById("detailAddToCartBtn");
+    const detailContentEl = modal.querySelector(".detail-content");
 
     const imgSrc = product.image && product.image.trim() ? product.image.trim() : FALLBACK_IMAGE;
     imgEl.classList.toggle("is-fallback", imgSrc === FALLBACK_IMAGE);
@@ -215,19 +251,44 @@ const ZakProducts = (() => {
       window.history.replaceState(null, "", `#products/${encodeURIComponent(product.id)}`);
     }
 
+    const originCard =
+      sourceCardEl || document.querySelector(`.product-card[data-product-id="${CSS.escape(product.id)}"]`);
+    setModalZoomOrigin(modal, originCard);
+
+    modal.classList.remove("is-closing", "is-opening");
     modal.hidden = false;
+    if (detailContentEl) {
+      detailContentEl.scrollTop = 0;
+    }
+    void modal.offsetWidth;
+    modal.classList.add("is-opening");
   }
 
   function closeProductDetail() {
     const modal = document.getElementById("productDetailModal");
-    if (modal) {
-      modal.hidden = true;
+    if (!modal || modal.hidden || modal.classList.contains("is-closing")) return;
+
+    if (selectedProduct) {
+      const originCard = document.querySelector(
+        `.product-card[data-product-id="${CSS.escape(selectedProduct.id)}"]`
+      );
+      setModalZoomOrigin(modal, originCard);
     }
-    selectedProduct = null;
+
+    modal.classList.remove("is-opening");
+    void modal.offsetWidth;
+    modal.classList.add("is-closing");
 
     if (window.location.hash.startsWith("#products/") && window.history && window.history.replaceState) {
       window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#products`);
     }
+
+    closeAnimTimer = setTimeout(() => {
+      modal.hidden = true;
+      modal.classList.remove("is-closing");
+      selectedProduct = null;
+      closeAnimTimer = null;
+    }, 255);
   }
 
   function bindDetailModalEvents() {
@@ -272,7 +333,7 @@ const ZakProducts = (() => {
         addBtn.textContent = "Added to Cart ✓";
         setTimeout(() => {
           closeProductDetail();
-        }, 420);
+        }, 380);
       });
     }
 
@@ -376,13 +437,13 @@ const ZakProducts = (() => {
 
     grid.querySelectorAll(".product-card").forEach((card) => {
       card.addEventListener("click", () => {
-        openProductDetail(card.dataset.productId);
+        openProductDetail(card.dataset.productId, true, card);
       });
 
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          openProductDetail(card.dataset.productId);
+          openProductDetail(card.dataset.productId, true, card);
         }
       });
     });

@@ -4,6 +4,7 @@ const ZakStorage = (() => {
   const VISITOR_STORAGE_KEY = "zak_agro_visitor_v1";
   const CART_STORAGE_KEY = "zak_agro_cart_v1";
   const cartListeners = [];
+  let pendingVisitorCallback = null;
 
   function getVisitor() {
     try {
@@ -12,6 +13,11 @@ const ZakStorage = (() => {
     } catch {
       return null;
     }
+  }
+
+  function hasCompleteVisitor() {
+    const visitor = getVisitor();
+    return Boolean(visitor && visitor.name && visitor.location);
   }
 
   function saveVisitor(name, location) {
@@ -26,16 +32,69 @@ const ZakStorage = (() => {
   }
 
   function updateVisitorUI(visitor) {
+    const greetingEl = document.getElementById("visitorGreeting");
     const contactNameEl = document.getElementById("contactName");
     const contactLocationEl = document.getElementById("contactLocation");
+    const modalNameInput = document.getElementById("visitorNameInput");
+    const modalLocationInput = document.getElementById("visitorLocationInput");
 
     if (visitor && visitor.name) {
+      if (greetingEl) {
+        greetingEl.textContent = visitor.location
+          ? `${visitor.name} • ${visitor.location}`
+          : visitor.name;
+      }
       if (contactNameEl && !contactNameEl.value) {
         contactNameEl.value = visitor.name;
       }
       if (contactLocationEl && !contactLocationEl.value) {
         contactLocationEl.value = visitor.location;
       }
+      if (modalNameInput) {
+        modalNameInput.value = visitor.name;
+      }
+      if (modalLocationInput) {
+        modalLocationInput.value = visitor.location;
+      }
+    } else {
+      if (greetingEl) {
+        greetingEl.textContent = "Set Name & Location";
+      }
+    }
+  }
+
+  function openVisitorModal(options = {}) {
+    const { onComplete = null, isCartInquiry = false } = options;
+    const modal = document.getElementById("visitorModal");
+    const submitBtn = document.getElementById("saveVisitorSubmitBtn");
+    const skipBtn = document.getElementById("skipVisitorBtn");
+
+    if (!modal) return;
+
+    pendingVisitorCallback = typeof onComplete === "function" ? onComplete : null;
+    updateVisitorUI(getVisitor());
+
+    if (submitBtn) {
+      submitBtn.textContent = isCartInquiry ? "Save & Send on WhatsApp" : "Save Details";
+    }
+    if (skipBtn) {
+      skipBtn.textContent = isCartInquiry ? "Skip & Send Without Details" : "Cancel";
+    }
+
+    modal.hidden = false;
+  }
+
+  function closeVisitorModal(runCallback = false) {
+    const modal = document.getElementById("visitorModal");
+    if (modal) {
+      modal.hidden = true;
+    }
+
+    const callback = pendingVisitorCallback;
+    pendingVisitorCallback = null;
+
+    if (runCallback && typeof callback === "function") {
+      callback();
     }
   }
 
@@ -70,7 +129,7 @@ const ZakStorage = (() => {
         name: product.name,
         category: product.category,
         packSize: product.packSize,
-        image: product.image || "Assets/Logo.PNG",
+        image: product.image || "Assets/Logo.png",
         quantity: qtyToAdd
       });
     }
@@ -149,7 +208,7 @@ const ZakStorage = (() => {
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
-  function sendCartWhatsApp() {
+  function dispatchCartWhatsAppMessage() {
     const cart = getCart();
     if (cart.length === 0) return;
 
@@ -169,10 +228,25 @@ const ZakStorage = (() => {
     openWhatsApp(message);
   }
 
+  function sendCartWhatsApp() {
+    if (getCart().length === 0) return;
+
+    if (!hasCompleteVisitor()) {
+      openVisitorModal({
+        isCartInquiry: true,
+        onComplete: dispatchCartWhatsAppMessage
+      });
+      return;
+    }
+
+    dispatchCartWhatsAppMessage();
+  }
+
   function initVisitorModal() {
     const modal = document.getElementById("visitorModal");
     const form = document.getElementById("visitorForm");
     const skipBtn = document.getElementById("skipVisitorBtn");
+    const closeBtn = document.getElementById("closeVisitorModalBtn");
     const nameInput = document.getElementById("visitorNameInput");
     const locationInput = document.getElementById("visitorLocationInput");
 
@@ -180,29 +254,42 @@ const ZakStorage = (() => {
     updateVisitorUI(existing);
     updateCartBadge(false);
 
-    if (!existing && modal) {
-      modal.hidden = false;
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => closeVisitorModal(false));
     }
 
-    if (skipBtn && modal) {
-      skipBtn.addEventListener("click", () => {
-        modal.hidden = true;
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeVisitorModal(false);
       });
     }
 
-    if (form && modal) {
+    if (skipBtn) {
+      skipBtn.addEventListener("click", () => {
+        closeVisitorModal(true);
+      });
+    }
+
+    if (form) {
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         if (!nameInput.value.trim() || !locationInput.value.trim()) return;
         saveVisitor(nameInput.value, locationInput.value);
-        modal.hidden = true;
+        closeVisitorModal(true);
       });
     }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal && !modal.hidden) {
+        closeVisitorModal(false);
+      }
+    });
   }
 
   return {
     getVisitor,
     saveVisitor,
+    openVisitorModal,
     getCart,
     addToCart,
     updateCartQuantity,

@@ -608,7 +608,7 @@ img {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 120;
   background: rgba(13, 28, 15, 0.46);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -629,7 +629,6 @@ img {
   background: var(--glass-bg-strong);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
   border-top: 4px solid var(--green-primary);
   border-radius: var(--radius-lg);
   padding: 28px;
@@ -754,6 +753,64 @@ img {
   font-size: 0.82rem;
   color: var(--text-muted);
   margin-top: 2px;
+}
+
+/* Cart Visitor Name & Location Bar */
+.cart-visitor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cart-visitor-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.visitor-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 220px;
+  height: 34px;
+  background: #ffffff;
+  color: var(--green-dark);
+  border: 1px solid rgba(22, 101, 28, 0.22);
+  border-radius: var(--radius-pill);
+  padding-inline: 13px;
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(13, 59, 18, 0.05);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.visitor-chip:hover {
+  background: rgba(232, 242, 233, 0.65);
+  border-color: var(--green-primary);
+}
+
+#visitorGreeting {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visitor-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--orange-primary);
 }
 
 .cart-items-list {

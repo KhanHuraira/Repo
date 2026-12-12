@@ -29,11 +29,14 @@ const ZakNavigation = (() => {
     const activeBtn = document.querySelector(".nav-pill-btn.active");
     if (!slider || !activeBtn) return;
 
+    const width = activeBtn.offsetWidth;
+    if (!width) return;
+
     if (immediate) {
       slider.style.transition = "none";
     }
 
-    slider.style.width = `${activeBtn.offsetWidth}px`;
+    slider.style.width = `${width}px`;
     slider.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
 
     if (immediate) {
@@ -91,6 +94,7 @@ const ZakNavigation = (() => {
       if (syncUrl) {
         syncUrlHash(target, preserveProductSubroute);
       }
+      requestAnimationFrame(() => updateSliderPosition(immediate));
       return;
     }
 
@@ -205,6 +209,17 @@ const ZakNavigation = (() => {
     } else {
       requestAnimationFrame(() => updateSliderPosition(true));
     }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => updateSliderPosition(true));
+    }
+
+    window.addEventListener("pageshow", () => updateSliderPosition(true));
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        updateSliderPosition(true);
+      }
+    });
 
     window.addEventListener("hashchange", () => {
       const targetFromHash = extractTabFromUrl();

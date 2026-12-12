@@ -103,6 +103,10 @@
   transform: translateY(-2px);
 }
 
+.product-card:active {
+  transform: scale(0.985);
+}
+
 /* Product Image Section */
 .product-image-wrap {
   position: relative;
@@ -253,7 +257,23 @@
   color: var(--text-muted);
 }
 
-/* ==================== PRODUCT DETAIL MODAL ==================== */
+/* ==================== PRODUCT DETAIL MODAL & ZOOM TRANSITION ==================== */
+#productDetailModal {
+  --zoom-from-x: 0px;
+  --zoom-from-y: 18px;
+  --zoom-from-scale: 0.86;
+  transition: opacity 0.28s ease;
+}
+
+#productDetailModal.is-opening {
+  animation: detailBackdropIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#productDetailModal.is-closing {
+  pointer-events: none;
+  animation: detailBackdropOut 0.26s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
 .product-detail-card {
   max-width: 560px;
   max-height: 88vh;
@@ -262,6 +282,64 @@
   overflow: hidden;
   padding: 0;
   border-top: none;
+  will-change: transform, opacity;
+}
+
+#productDetailModal.is-opening .product-detail-card {
+  animation: detailZoomIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#productDetailModal.is-closing .product-detail-card {
+  animation: detailZoomOut 0.26s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes detailBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes detailBackdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes detailZoomIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--zoom-from-x), var(--zoom-from-y), 0) scale(var(--zoom-from-scale));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes detailZoomOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--zoom-from-x), var(--zoom-from-y), 0) scale(var(--zoom-from-scale));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #productDetailModal.is-opening,
+  #productDetailModal.is-closing,
+  #productDetailModal.is-opening .product-detail-card,
+  #productDetailModal.is-closing .product-detail-card {
+    animation: none;
+  }
 }
 
 .detail-image-wrap {
