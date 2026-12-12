@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const FALLBACK_IMAGE = "Assets/Logo.png";
+  let cartCloseTimer = null;
 
   ZakStorage.initVisitorModal();
   ZakNavigation.init();
@@ -93,13 +94,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function openCartDrawer() {
     if (!cartModal) return;
+
+    if (cartCloseTimer) {
+      clearTimeout(cartCloseTimer);
+      cartCloseTimer = null;
+    }
+
     renderCartDrawer();
+    cartModal.classList.remove("is-closing", "is-opening");
     cartModal.hidden = false;
+    void cartModal.offsetWidth;
+    cartModal.classList.add("is-opening");
   }
 
   function closeCartDrawer() {
-    if (!cartModal) return;
-    cartModal.hidden = true;
+    if (!cartModal || cartModal.hidden || cartModal.classList.contains("is-closing")) return;
+
+    cartModal.classList.remove("is-opening");
+    void cartModal.offsetWidth;
+    cartModal.classList.add("is-closing");
+
+    cartCloseTimer = setTimeout(() => {
+      cartModal.hidden = true;
+      cartModal.classList.remove("is-closing");
+      cartCloseTimer = null;
+    }, 350);
   }
 
   ZakStorage.onCartChange(renderCartDrawer);

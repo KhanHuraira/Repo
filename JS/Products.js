@@ -288,7 +288,7 @@ const ZakProducts = (() => {
       modal.classList.remove("is-closing");
       selectedProduct = null;
       closeAnimTimer = null;
-    }, 255);
+    }, 350);
   }
 
   function bindDetailModalEvents() {
@@ -333,7 +333,7 @@ const ZakProducts = (() => {
         addBtn.textContent = "Added to Cart ✓";
         setTimeout(() => {
           closeProductDetail();
-        }, 380);
+        }, 420);
       });
     }
 

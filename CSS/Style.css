@@ -30,6 +30,10 @@
   --scrollbar-thumb: rgba(22, 101, 28, 0.45);
   --scrollbar-thumb-hover: #16651c;
 
+  /* Apple-Inspired Smooth Motion Curves */
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-apple-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Elevation & Radius */
   --shadow-sm: 0 4px 16px rgba(13, 59, 18, 0.06);
   --shadow-md: 0 10px 30px rgba(13, 59, 18, 0.09);
@@ -183,7 +187,7 @@ img {
   padding: 2px 6px 2px 0;
   border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.28s var(--ease-apple);
 }
 
 .brand-lockup:hover {
@@ -253,13 +257,17 @@ img {
   border-radius: 50%;
   box-shadow: 0 2px 8px rgba(13, 59, 18, 0.07);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.28s var(--ease-apple), border-color 0.28s var(--ease-apple), transform 0.28s var(--ease-apple);
 }
 
 .topbar-share-btn:hover {
   background: #ffffff;
   border-color: var(--green-primary);
   transform: scale(1.04);
+}
+
+.topbar-share-btn:active {
+  transform: scale(0.95);
 }
 
 .topbar-share-btn svg {
@@ -286,12 +294,16 @@ img {
   font-weight: 700;
   box-shadow: 0 2px 8px rgba(13, 59, 18, 0.07);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.28s var(--ease-apple), border-color 0.28s var(--ease-apple), transform 0.28s var(--ease-apple);
 }
 
 .cart-trigger-btn:hover {
   background: #ffffff;
   border-color: var(--green-primary);
+}
+
+.cart-trigger-btn:active {
+  transform: scale(0.96);
 }
 
 .cart-trigger-btn svg {
@@ -321,12 +333,12 @@ img {
 }
 
 .cart-trigger-btn.cart-bump {
-  animation: cartBump 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: cartBump 0.44s var(--ease-apple-spring);
 }
 
 @keyframes cartBump {
   0% { transform: scale(1); }
-  45% { transform: scale(1.08); }
+  45% { transform: scale(1.1); }
   100% { transform: scale(1); }
 }
 
@@ -347,17 +359,17 @@ img {
 }
 
 .tab-panel.active.slide-next {
-  animation: tabSlideNext 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: tabSlideNext 0.48s var(--ease-apple) both;
 }
 
 .tab-panel.active.slide-prev {
-  animation: tabSlidePrev 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: tabSlidePrev 0.48s var(--ease-apple) both;
 }
 
 @keyframes tabSlideNext {
   from {
     opacity: 0;
-    transform: translate3d(22px, 0, 0);
+    transform: translate3d(28px, 0, 0);
   }
   to {
     opacity: 1;
@@ -368,18 +380,11 @@ img {
 @keyframes tabSlidePrev {
   from {
     opacity: 0;
-    transform: translate3d(-22px, 0, 0);
+    transform: translate3d(-28px, 0, 0);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tab-panel.active.slide-next,
-  .tab-panel.active.slide-prev {
-    animation: none;
   }
 }
 
@@ -429,7 +434,15 @@ img {
   border-radius: var(--radius-sm);
   border: 1.5px solid transparent;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background-color 0.28s var(--ease-apple),
+    border-color 0.28s var(--ease-apple),
+    box-shadow 0.28s var(--ease-apple),
+    transform 0.28s var(--ease-apple);
+}
+
+.btn:active {
+  transform: scale(0.975);
 }
 
 .btn-primary {
@@ -466,6 +479,7 @@ img {
   font-weight: 500;
   cursor: pointer;
   padding: 8px;
+  transition: color 0.24s var(--ease-apple);
 }
 
 .btn-text:hover {
@@ -496,7 +510,10 @@ img {
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.78);
   color: var(--text-main);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  transition:
+    border-color 0.28s var(--ease-apple),
+    box-shadow 0.28s var(--ease-apple),
+    background-color 0.28s var(--ease-apple);
 }
 
 .form-group input:focus,
@@ -541,8 +558,8 @@ img {
   pointer-events: none;
   z-index: 0;
   transition:
-    transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
-    width 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    transform 0.46s var(--ease-apple),
+    width 0.46s var(--ease-apple);
 }
 
 .nav-pill-btn {
@@ -563,7 +580,11 @@ img {
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 0.25s ease, background-color 0.2s ease;
+  transition: color 0.34s var(--ease-apple), background-color 0.28s var(--ease-apple), transform 0.25s var(--ease-apple);
+}
+
+.nav-pill-btn:active {
+  transform: scale(0.95);
 }
 
 .nav-pill-btn svg {
@@ -571,7 +592,7 @@ img {
   height: 20px;
   flex-shrink: 0;
   stroke: var(--green-dark);
-  transition: stroke 0.25s ease, transform 0.25s ease;
+  transition: stroke 0.34s var(--ease-apple), transform 0.34s var(--ease-apple);
 }
 
 .nav-logo-icon {
@@ -583,7 +604,7 @@ img {
   border: 1.5px solid rgba(22, 101, 28, 0.3);
   padding: 1.5px;
   object-fit: contain;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.34s var(--ease-apple), border-color 0.34s var(--ease-apple);
 }
 
 .nav-pill-btn:not(.active):hover {
@@ -604,14 +625,14 @@ img {
   transform: scale(1.06);
 }
 
-/* ==================== SHARED GLASS MODALS & CLOSE BUTTON ==================== */
+/* ==================== SHARED GLASS MODALS & APPLE SCALE TRANSITION ==================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 120;
   background: rgba(13, 28, 15, 0.46);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -620,6 +641,15 @@ img {
 
 .modal-backdrop[hidden] {
   display: none;
+}
+
+.modal-backdrop.is-opening {
+  animation: appleBackdropIn 0.42s var(--ease-apple) forwards;
+}
+
+.modal-backdrop.is-closing {
+  pointer-events: none;
+  animation: appleBackdropOut 0.32s var(--ease-apple) forwards;
 }
 
 .modal-card {
@@ -633,6 +663,55 @@ img {
   border-radius: var(--radius-lg);
   padding: 28px;
   box-shadow: var(--shadow-md);
+  will-change: transform, opacity;
+}
+
+#visitorModal.is-opening .modal-card {
+  animation: appleModalIn 0.44s var(--ease-apple) forwards;
+}
+
+#visitorModal.is-closing .modal-card {
+  animation: appleModalOut 0.32s var(--ease-apple) forwards;
+}
+
+@keyframes appleBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes appleBackdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes appleModalIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes appleModalOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.94);
+  }
 }
 
 .modal-close-btn {
@@ -651,12 +730,16 @@ img {
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(13, 59, 18, 0.14);
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.25s var(--ease-apple), transform 0.25s var(--ease-apple);
 }
 
 .modal-close-btn:hover {
   background: #ffffff;
-  transform: scale(1.05);
+  transform: scale(1.06);
+}
+
+.modal-close-btn:active {
+  transform: scale(0.92);
 }
 
 .modal-close-btn svg {
@@ -695,14 +778,14 @@ img {
   margin-top: 8px;
 }
 
-/* ==================== INQUIRY CART DRAWER ==================== */
+/* ==================== INQUIRY CART DRAWER (SMOOTH APPLE SHEET SLIDE) ==================== */
 .cart-backdrop {
   position: fixed;
   inset: 0;
   z-index: 110;
   background: rgba(13, 28, 15, 0.46);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   justify-content: flex-end;
 }
@@ -711,27 +794,68 @@ img {
   display: none;
 }
 
+.cart-backdrop.is-opening {
+  animation: appleBackdropIn 0.44s var(--ease-apple) forwards;
+}
+
+.cart-backdrop.is-closing {
+  pointer-events: none;
+  animation: appleBackdropOut 0.36s var(--ease-apple) forwards;
+}
+
 .cart-drawer {
   width: 100%;
   max-width: 420px;
   height: 100%;
   background: rgba(248, 248, 244, 0.96);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border-left: 1px solid rgba(22, 101, 28, 0.18);
-  box-shadow: -12px 0 36px rgba(13, 59, 18, 0.18);
+  box-shadow: -14px 0 42px rgba(13, 59, 18, 0.2);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: cartDrawerIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.cart-backdrop.is-opening .cart-drawer {
+  animation: cartDrawerIn 0.48s var(--ease-apple) forwards;
+}
+
+.cart-backdrop.is-closing .cart-drawer {
+  animation: cartDrawerOut 0.36s var(--ease-apple) forwards;
 }
 
 @keyframes cartDrawerIn {
-  from {
-    transform: translateX(100%);
+  0% {
+    transform: translate3d(100%, 0, 0);
   }
-  to {
-    transform: translateX(0);
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cartDrawerOut {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel.active.slide-next,
+  .tab-panel.active.slide-prev,
+  .modal-backdrop.is-opening,
+  .modal-backdrop.is-closing,
+  #visitorModal.is-opening .modal-card,
+  #visitorModal.is-closing .modal-card,
+  .cart-backdrop.is-opening,
+  .cart-backdrop.is-closing,
+  .cart-backdrop.is-opening .cart-drawer,
+  .cart-backdrop.is-closing .cart-drawer {
+    animation: none;
   }
 }
 
@@ -791,12 +915,16 @@ img {
   font-weight: 700;
   box-shadow: 0 2px 6px rgba(13, 59, 18, 0.05);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.26s var(--ease-apple), border-color 0.26s var(--ease-apple), transform 0.24s var(--ease-apple);
 }
 
 .visitor-chip:hover {
   background: rgba(232, 242, 233, 0.65);
   border-color: var(--green-primary);
+}
+
+.visitor-chip:active {
+  transform: scale(0.96);
 }
 
 #visitorGreeting {
@@ -833,6 +961,7 @@ img {
   border: 1px solid rgba(22, 101, 28, 0.14);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
+  transition: transform 0.28s var(--ease-apple), box-shadow 0.28s var(--ease-apple);
 }
 
 .cart-item-thumb {
@@ -898,6 +1027,7 @@ img {
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
+  transition: background-color 0.2s var(--ease-apple);
 }
 
 .cart-qty-btn:hover {

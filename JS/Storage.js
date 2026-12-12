@@ -5,6 +5,7 @@ const ZakStorage = (() => {
   const CART_STORAGE_KEY = "zak_agro_cart_v1";
   const cartListeners = [];
   let pendingVisitorCallback = null;
+  let visitorCloseTimer = null;
 
   function getVisitor() {
     try {
@@ -71,6 +72,11 @@ const ZakStorage = (() => {
 
     if (!modal) return;
 
+    if (visitorCloseTimer) {
+      clearTimeout(visitorCloseTimer);
+      visitorCloseTimer = null;
+    }
+
     pendingVisitorCallback = typeof onComplete === "function" ? onComplete : null;
     updateVisitorUI(getVisitor());
 
@@ -81,21 +87,32 @@ const ZakStorage = (() => {
       skipBtn.textContent = isCartInquiry ? "Skip & Send Without Details" : "Cancel";
     }
 
+    modal.classList.remove("is-closing", "is-opening");
     modal.hidden = false;
+    void modal.offsetWidth;
+    modal.classList.add("is-opening");
   }
 
   function closeVisitorModal(runCallback = false) {
     const modal = document.getElementById("visitorModal");
-    if (modal) {
-      modal.hidden = true;
-    }
+    if (!modal || modal.hidden || modal.classList.contains("is-closing")) return;
 
     const callback = pendingVisitorCallback;
     pendingVisitorCallback = null;
 
-    if (runCallback && typeof callback === "function") {
-      callback();
-    }
+    modal.classList.remove("is-opening");
+    void modal.offsetWidth;
+    modal.classList.add("is-closing");
+
+    visitorCloseTimer = setTimeout(() => {
+      modal.hidden = true;
+      modal.classList.remove("is-closing");
+      visitorCloseTimer = null;
+
+      if (runCallback && typeof callback === "function") {
+        callback();
+      }
+    }, 310);
   }
 
   /* ==================== CART LOCALSTORAGE MANAGEMENT ==================== */
