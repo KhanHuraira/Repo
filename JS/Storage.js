@@ -250,6 +250,10 @@ const ZakStorage = (() => {
     const nameInput = document.getElementById("visitorNameInput");
     const locationInput = document.getElementById("visitorLocationInput");
 
+    if (modal) {
+      modal.hidden = true;
+    }
+
     const existing = getVisitor();
     updateVisitorUI(existing);
     updateCartBadge(false);
