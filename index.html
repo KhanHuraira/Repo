@@ -185,7 +185,7 @@
 
             <!-- 3. Mail -->
             <a href="mailto:sales@zakagronutrition.com?subject=Product%20%26%20Export%20Inquiry%20-%20Zak%20Agro%20Nutrition"
-              class="btn btn-mail" aria-label="Send us an email">
+              data-credential-mail class="btn btn-mail" aria-label="Send us an email">
               <svg class="btn-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -196,7 +196,7 @@
 
             <!-- 4. Instagram (Highlighted) -->
             <a href="https://www.instagram.com/zakagronutrition/" target="_blank" rel="noopener noreferrer"
-              class="btn btn-instagram hero-insta-highlight" aria-label="Follow on Instagram">
+              data-credential-instagram class="btn btn-instagram hero-insta-highlight" aria-label="Follow on Instagram">
               <svg class="btn-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -239,7 +239,7 @@
     <section id="tab-products" class="tab-panel" aria-label="Products">
       <div class="section-header">
         <div>
-          <span class="eyebrow-badge">Product Portfolio</span>
+          <span class="eyebrow-badge">Product Catalog</span>
           <h2>Our Agro Nutrition Range</h2>
         </div>
         <p class="section-desc">Tap any product to view full details, select pack size, share its link, or add to your WhatsApp inquiry cart.</p>
@@ -321,7 +321,7 @@
             <h3>Fast Response Desk</h3>
             <p>Our trade coordinators respond promptly to sample requests, container load queries, and custom packaging
               specifications.</p>
-            <ul class="contact-meta-list">
+            <ul id="contactMetaList" class="contact-meta-list">
               <li><strong>Business Hours:</strong> Mon – Sat, 9:30 AM – 7:00 PM (IST)</li>
               <li><strong>Export Coverage:</strong> Worldwide Shipping &amp; Documentation</li>
               <li><strong>Primary Channel:</strong> Instant WhatsApp Business Desk</li>
@@ -340,7 +340,7 @@
 
               <!-- 2. Mail -->
               <a href="mailto:sales@zakagronutrition.com?subject=Product%20%26%20Export%20Inquiry%20-%20Zak%20Agro%20Nutrition"
-                class="btn btn-mail btn-full">
+                data-credential-mail class="btn btn-mail btn-full">
                 <svg class="btn-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -351,7 +351,7 @@
 
               <!-- 3. Instagram -->
               <a href="https://www.instagram.com/zakagronutrition/" target="_blank" rel="noopener noreferrer"
-                class="btn btn-instagram btn-full">
+                data-credential-instagram class="btn btn-instagram btn-full">
                 <svg class="btn-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -414,13 +414,13 @@
 
         <div class="location-card">
           <h3>Headquarters &amp; Dispatch Location</h3>
-          <p class="address-text">
+          <p id="aboutAddressText" class="address-text">
             Zak Agro Nutrition<br />
             Agro Industrial Zone, Maharashtra, India
           </p>
 
           <div class="map-frame">
-            <iframe title="Zak Agro Nutrition Headquarters Map"
+            <iframe id="aboutMapIframe" title="Zak Agro Nutrition Headquarters Map"
               src="https://www.openstreetmap.org/export/embed.html?bbox=72.82%2C18.92%2C72.92%2C19.05&amp;layer=mapnik"
               loading="lazy">
             </iframe>
@@ -613,13 +613,13 @@
     Link copied to clipboard
   </div>
 
-  <script>console.log(17)</script>
-
   <!-- Scripts Separated by Responsibility -->
   <script src="JS/Storage.js"></script>
   <script src="JS/Navigation.js"></script>
   <script src="JS/Products.js"></script>
   <script src="JS/App.js"></script>
+
+  <script>console.log(18);</script>
 </body>
 
 </html>

@@ -1,11 +1,37 @@
 const ZakStorage = (() => {
-  // Replace with your active WhatsApp Business number (country code + number, no '+' or spaces)
-  const WHATSAPP_NUMBER = "919876543210";
+  // Default fallback credentials (overridden automatically when Data/credential.json loads)
+  let credentials = {
+    whatsappNumber: "919876543210",
+    primaryContactNumber: "+91 98765 43210",
+    secondaryContactNumber: "",
+    email: "sales@zakagronutrition.com",
+    emailSubject: "Product & Export Inquiry - Zak Agro Nutrition",
+    instagramUrl: "https://www.instagram.com/zakagronutrition/"
+  };
+
   const VISITOR_STORAGE_KEY = "zak_agro_visitor_v1";
   const CART_STORAGE_KEY = "zak_agro_cart_v1";
   const cartListeners = [];
   let pendingVisitorCallback = null;
   let visitorCloseTimer = null;
+
+  function setCredentials(data) {
+    if (!data || typeof data !== "object") return;
+    credentials = {
+      ...credentials,
+      ...data
+    };
+  }
+
+  function getCredentials() {
+    return credentials;
+  }
+
+  function getCleanWhatsAppNumber() {
+    const raw = String(credentials.whatsappNumber || "919876543210");
+    const digitsOnly = raw.replace(/\D/g, "");
+    return digitsOnly || "919876543210";
+  }
 
   function getVisitor() {
     try {
@@ -233,7 +259,7 @@ const ZakStorage = (() => {
     lines.push(customBody);
 
     const encodedText = encodeURIComponent(lines.join("\n"));
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+    return `https://wa.me/${getCleanWhatsAppNumber()}?text=${encodedText}`;
   }
 
   function openWhatsApp(customBody) {
@@ -324,6 +350,8 @@ const ZakStorage = (() => {
   }
 
   return {
+    setCredentials,
+    getCredentials,
     getVisitor,
     saveVisitor,
     openVisitorModal,

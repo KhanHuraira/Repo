@@ -5,6 +5,95 @@ document.addEventListener("DOMContentLoaded", () => {
   ZakStorage.initVisitorModal();
   ZakNavigation.init();
   ZakProducts.init();
+  loadSiteCredentials();
+
+  /* ==================== DYNAMIC CREDENTIALS LOADER (Data/Credential.json) ==================== */
+  async function loadSiteCredentials() {
+    try {
+      const response = await fetch("Data/Credential.json");
+      if (!response.ok) return;
+      const creds = await response.json();
+      ZakStorage.setCredentials(creds);
+      applyCredentialsToDOM(creds);
+    } catch {
+      // Fallback values already present in HTML & ZakStorage
+    }
+  }
+
+  function applyCredentialsToDOM(creds) {
+    if (!creds || typeof creds !== "object") return;
+
+    // 1. Update all Mail links (Home & Contact tabs)
+    if (creds.email) {
+      const subject = encodeURIComponent(
+        creds.emailSubject || `Product & Export Inquiry - ${creds.brandName || "Zak Agro Nutrition"}`
+      );
+      const mailHref = `mailto:${creds.email}?subject=${subject}`;
+      document.querySelectorAll("[data-credential-mail]").forEach((el) => {
+        el.setAttribute("href", mailHref);
+      });
+    }
+
+    // 2. Update all Instagram links (Home & Contact tabs)
+    if (creds.instagramUrl) {
+      document.querySelectorAll("[data-credential-instagram]").forEach((el) => {
+        el.setAttribute("href", creds.instagramUrl);
+      });
+    }
+
+    // 3. Populate Contact Tab metadata list (Primary Phone, Secondary Phone, Email, Hours, Export)
+    const contactMetaList = document.getElementById("contactMetaList");
+    if (contactMetaList) {
+      const metaItems = [];
+
+      if (creds.primaryContactNumber) {
+        const cleanPrimary = String(creds.primaryContactNumber).replace(/[^\d+]/g, "");
+        metaItems.push(
+          `<li><strong>Primary Contact:</strong> <a href="tel:${cleanPrimary}" style="color: inherit; text-decoration: none;">${creds.primaryContactNumber}</a></li>`
+        );
+      }
+
+      if (creds.secondaryContactNumber) {
+        const cleanSecondary = String(creds.secondaryContactNumber).replace(/[^\d+]/g, "");
+        metaItems.push(
+          `<li><strong>Secondary Contact:</strong> <a href="tel:${cleanSecondary}" style="color: inherit; text-decoration: none;">${creds.secondaryContactNumber}</a></li>`
+        );
+      }
+
+      if (creds.email) {
+        metaItems.push(
+          `<li><strong>Email Desk:</strong> <a href="mailto:${creds.email}" style="color: inherit; text-decoration: none;">${creds.email}</a></li>`
+        );
+      }
+
+      if (creds.businessHours) {
+        metaItems.push(`<li><strong>Business Hours:</strong> ${creds.businessHours}</li>`);
+      }
+
+      if (creds.exportCoverage) {
+        metaItems.push(`<li><strong>Export Coverage:</strong> ${creds.exportCoverage}</li>`);
+      }
+
+      if (metaItems.length > 0) {
+        contactMetaList.innerHTML = metaItems.join("");
+      }
+    }
+
+    // 4. Populate About Tab Headquarters Address & Map Iframe
+    if (creds.location && typeof creds.location === "object") {
+      const addressEl = document.getElementById("aboutAddressText");
+      if (addressEl) {
+        const titleLine = creds.location.title || creds.brandName || "Zak Agro Nutrition";
+        const addrLine = creds.location.addressLine || "";
+        addressEl.innerHTML = addrLine ? `${titleLine}<br />${addrLine}` : titleLine;
+      }
+
+      const mapIframe = document.getElementById("aboutMapIframe");
+      if (mapIframe && creds.location.mapEmbedUrl) {
+        mapIframe.src = creds.location.mapEmbedUrl;
+      }
+    }
+  }
 
   /* ==================== BEHIND-THE-GLASS CIRCULAR MOUSE FOLLOWER ==================== */
   const cursorOrb = document.getElementById("cursorGlowOrb");
