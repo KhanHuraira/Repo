@@ -1,9 +1,23 @@
+if ("scrollRestoration" in window.history) {
+  window.history.scrollRestoration = "manual";
+}
+window.scrollTo(0, 0);
+
 document.addEventListener("DOMContentLoaded", () => {
+  window.scrollTo(0, 0);
+
   const FALLBACK_IMAGE = "Assets/Logo.png";
   let cartCloseTimer = null;
 
   ZakStorage.initVisitorModal();
   ZakNavigation.init();
+
+  // Support crawlable ?tab= URLs from sitemap.xml alongside #hash routes
+  const initialTabParam = new URLSearchParams(window.location.search).get("tab");
+  if (initialTabParam && ["home", "products", "contact", "about"].includes(initialTabParam.toLowerCase())) {
+    ZakNavigation.switchTab(initialTabParam.toLowerCase(), { syncUrl: false });
+  }
+
   ZakProducts.init();
   loadSiteCredentials();
 

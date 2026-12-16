@@ -605,12 +605,13 @@ img {
 .main-viewport {
   position: relative;
   z-index: 1;
-  padding-top: 24px;
+  padding-top: 26px;
   padding-bottom: 16px;
 }
 
 .tab-panel {
   display: none;
+  scroll-margin-top: 108px;
   padding-bottom: 12px;
   will-change: transform, opacity;
 }
@@ -1462,11 +1463,12 @@ img {
   }
 
   .main-viewport {
-    padding-top: 20px;
+    padding-top: 22px;
     padding-bottom: 16px;
   }
 
   .tab-panel {
+    scroll-margin-top: 96px;
     padding-bottom: 12px;
   }
 
