@@ -479,11 +479,23 @@
         </svg>
       </button>
 
+      <!-- Fixed Top Image with Category (Top-Left) & Round Share Button (Bottom-Right) -->
       <div class="detail-image-wrap">
         <img id="detailProductImage" src="Assets/Logo.png" alt="" class="detail-product-image" />
         <span id="detailProductCategory" class="product-category-badge">Category</span>
+        <button type="button" id="detailShareBtn" class="detail-share-btn" aria-label="Share product link"
+          title="Share product link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" />
+          </svg>
+        </button>
       </div>
 
+      <!-- Scrollable Middle Details Section -->
       <div class="detail-content">
         <h2 id="detailProductName">Product Name</h2>
         <p id="detailProductTagline" class="detail-tagline"></p>
@@ -505,30 +517,19 @@
           <h4>Key Highlights &amp; Benefits</h4>
           <ul id="detailProductBenefits" class="product-benefits"></ul>
         </div>
+      </div>
 
-        <div class="detail-cart-controls">
-          <div class="qty-stepper" aria-label="Select quantity">
-            <button type="button" id="detailQtyMinus" class="qty-step-btn" aria-label="Decrease quantity">&minus;</button>
-            <span id="detailQtyValue" class="qty-step-value">1</span>
-            <button type="button" id="detailQtyPlus" class="qty-step-btn" aria-label="Increase quantity">&plus;</button>
-          </div>
-
-          <button type="button" id="detailAddToCartBtn" class="btn btn-primary detail-add-btn">
-            Add to Cart
-          </button>
-
-          <button type="button" id="detailShareBtn" class="btn btn-outline detail-share-btn"
-            aria-label="Share product link">
-            <svg class="detail-share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="18" cy="5" r="3" />
-              <circle cx="6" cy="12" r="3" />
-              <circle cx="18" cy="19" r="3" />
-              <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" />
-            </svg>
-            <span>Share</span>
-          </button>
+      <!-- Fixed Bottom Action Bar (60% Qty Stepper + 40% Add to Cart) -->
+      <div class="detail-cart-controls">
+        <div class="qty-stepper" aria-label="Select quantity">
+          <button type="button" id="detailQtyMinus" class="qty-step-btn" aria-label="Decrease quantity">&minus;</button>
+          <span id="detailQtyValue" class="qty-step-value">1</span>
+          <button type="button" id="detailQtyPlus" class="qty-step-btn" aria-label="Increase quantity">&plus;</button>
         </div>
+
+        <button type="button" id="detailAddToCartBtn" class="btn btn-primary detail-add-btn">
+          Add to Cart
+        </button>
       </div>
     </div>
   </div>
@@ -618,8 +619,7 @@
   <script src="JS/Navigation.js"></script>
   <script src="JS/Products.js"></script>
   <script src="JS/App.js"></script>
-
-  <script>console.log(18);</script>
+  <script>console.log(19);</script>
 </body>
 
 </html>
