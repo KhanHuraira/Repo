@@ -71,7 +71,7 @@
 
   /* Apple-Inspired Smooth Motion Curves */
   --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
-  --ease-apple-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-apple-spring: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Elevation & Radius */
   --shadow-sm: 0 4px 16px rgba(13, 59, 18, 0.06);
@@ -229,6 +229,141 @@ img {
   padding: 0 20px;
 }
 
+/* ==================== ON-LOAD & TAB REVEAL ANIMATIONS (CARDS & TEXT) ==================== */
+@keyframes revealUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes revealCard {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0) scale(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes topbarDropIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes bottomNavRiseIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 30px, 0) scale(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
+/* Active Tab Staggered Card & Text Entrance */
+.tab-panel.active .hero-card {
+  animation: revealCard 0.88s var(--ease-apple-spring) 0.04s both;
+}
+
+.tab-panel.active .hero-content .eyebrow-badge {
+  animation: revealUp 0.78s var(--ease-apple-spring) 0.14s both;
+}
+
+.tab-panel.active .hero-content h1 {
+  animation: revealUp 0.84s var(--ease-apple-spring) 0.24s both;
+}
+
+.tab-panel.active .hero-content .hero-subtext {
+  animation: revealUp 0.84s var(--ease-apple-spring) 0.34s both;
+}
+
+.tab-panel.active .hero-content .hero-actions {
+  animation: revealUp 0.84s var(--ease-apple-spring) 0.44s both;
+}
+
+.tab-panel.active .logo-showcase-card {
+  animation: revealCard 0.9s var(--ease-apple-spring) 0.28s both;
+}
+
+.tab-panel.active .highlight-card {
+  animation: revealCard 0.84s var(--ease-apple-spring) both;
+}
+
+.tab-panel.active .highlight-card:nth-child(1) {
+  animation-delay: 0.34s;
+}
+
+.tab-panel.active .highlight-card:nth-child(2) {
+  animation-delay: 0.46s;
+}
+
+.tab-panel.active .highlight-card:nth-child(3) {
+  animation-delay: 0.58s;
+}
+
+.tab-panel.active .section-header .eyebrow-badge {
+  animation: revealUp 0.75s var(--ease-apple-spring) 0.05s both;
+}
+
+.tab-panel.active .section-header h2 {
+  animation: revealUp 0.8s var(--ease-apple-spring) 0.14s both;
+}
+
+.tab-panel.active .section-header .section-desc {
+  animation: revealUp 0.8s var(--ease-apple-spring) 0.22s both;
+}
+
+.tab-panel.active .catalog-controls {
+  animation: revealUp 0.8s var(--ease-apple-spring) 0.26s both;
+}
+
+.tab-panel.active .contact-form-card,
+.tab-panel.active .about-story-card {
+  animation: revealCard 0.86s var(--ease-apple-spring) 0.16s both;
+}
+
+.tab-panel.active .info-card,
+.tab-panel.active .location-card {
+  animation: revealCard 0.86s var(--ease-apple-spring) 0.28s both;
+}
+
+.tab-panel.active .about-brand-banner,
+.tab-panel.active .info-card h3,
+.tab-panel.active .location-card h3 {
+  animation: revealUp 0.78s var(--ease-apple-spring) 0.24s both;
+}
+
+.tab-panel.active .about-story-card > p,
+.tab-panel.active .info-card > p,
+.tab-panel.active .location-card .address-text {
+  animation: revealUp 0.8s var(--ease-apple-spring) 0.32s both;
+}
+
+.tab-panel.active .pillars-row,
+.tab-panel.active .contact-meta-list,
+.tab-panel.active .location-card .map-frame {
+  animation: revealUp 0.8s var(--ease-apple-spring) 0.4s both;
+}
+
+.tab-panel.active .contact-action-stack,
+.tab-panel.active .location-card .btn {
+  animation: revealUp 0.8s var(--ease-apple-spring) 0.48s both;
+}
+
 /* ==================== iOS LIQUID GLASS FLOATING TOP BRAND PILL ==================== */
 .topbar {
   position: sticky;
@@ -244,6 +379,7 @@ img {
   border: 1px solid var(--nav-glass-border);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-liquid);
+  animation: topbarDropIn 0.8s var(--ease-apple-spring) both;
 }
 
 .topbar::before {
@@ -484,17 +620,17 @@ img {
 }
 
 .tab-panel.active.slide-next {
-  animation: tabSlideNext 0.48s var(--ease-apple) both;
+  animation: tabSlideNext 0.56s var(--ease-apple-spring) both;
 }
 
 .tab-panel.active.slide-prev {
-  animation: tabSlidePrev 0.48s var(--ease-apple) both;
+  animation: tabSlidePrev 0.56s var(--ease-apple-spring) both;
 }
 
 @keyframes tabSlideNext {
   from {
     opacity: 0;
-    transform: translate3d(28px, 0, 0);
+    transform: translate3d(34px, 0, 0);
   }
   to {
     opacity: 1;
@@ -505,7 +641,7 @@ img {
 @keyframes tabSlidePrev {
   from {
     opacity: 0;
-    transform: translate3d(-28px, 0, 0);
+    transform: translate3d(-34px, 0, 0);
   }
   to {
     opacity: 1;
@@ -689,6 +825,7 @@ img {
   border: 1px solid var(--nav-glass-border);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-liquid);
+  animation: bottomNavRiseIn 0.85s var(--ease-apple-spring) 0.15s both;
 }
 
 .bottom-pill-nav::before {
@@ -1031,6 +1168,34 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .topbar,
+  .bottom-pill-nav,
+  .tab-panel.active .hero-card,
+  .tab-panel.active .hero-content .eyebrow-badge,
+  .tab-panel.active .hero-content h1,
+  .tab-panel.active .hero-content .hero-subtext,
+  .tab-panel.active .hero-content .hero-actions,
+  .tab-panel.active .logo-showcase-card,
+  .tab-panel.active .highlight-card,
+  .tab-panel.active .section-header .eyebrow-badge,
+  .tab-panel.active .section-header h2,
+  .tab-panel.active .section-header .section-desc,
+  .tab-panel.active .catalog-controls,
+  .tab-panel.active .contact-form-card,
+  .tab-panel.active .about-story-card,
+  .tab-panel.active .info-card,
+  .tab-panel.active .location-card,
+  .tab-panel.active .about-brand-banner,
+  .tab-panel.active .info-card h3,
+  .tab-panel.active .location-card h3,
+  .tab-panel.active .about-story-card > p,
+  .tab-panel.active .info-card > p,
+  .tab-panel.active .location-card .address-text,
+  .tab-panel.active .pillars-row,
+  .tab-panel.active .contact-meta-list,
+  .tab-panel.active .location-card .map-frame,
+  .tab-panel.active .contact-action-stack,
+  .tab-panel.active .location-card .btn,
   .tab-panel.active.slide-next,
   .tab-panel.active.slide-prev,
   .modal-backdrop.is-opening,

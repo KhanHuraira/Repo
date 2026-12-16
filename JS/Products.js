@@ -444,12 +444,13 @@ const ZakProducts = (() => {
     }
 
     grid.innerHTML = filtered
-      .map((product) => {
+      .map((product, index) => {
         const imgSrc = product.image && product.image.trim() ? product.image.trim() : FALLBACK_IMAGE;
         const isInitialFallback = imgSrc === FALLBACK_IMAGE;
+        const staggerIndex = Math.min(index, 11);
 
         return `
-        <article class="product-card" data-product-id="${product.id}" tabindex="0" role="button" aria-label="View details for ${product.name}">
+        <article class="product-card" data-product-id="${product.id}" style="--stagger-index: ${staggerIndex};" tabindex="0" role="button" aria-label="View details for ${product.name}">
           <div>
             <div class="product-image-wrap">
               <img
