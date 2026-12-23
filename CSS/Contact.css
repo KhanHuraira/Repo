@@ -1,0 +1,321 @@
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.contact-form-card,
+.contact-info-stack,
+.info-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.contact-form-card,
+.info-card {
+  position: relative;
+  overflow: hidden;
+  justify-content: space-between;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-glass);
+  contain: layout style paint;
+}
+
+/* Single Clean Entrance for Contact Tab (Prevents Card/Tab Animation Collision) */
+#tab-contact.active .contact-form-card,
+#tab-contact.active .info-card {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+#tab-contact.active.slide-next,
+#tab-contact.active.slide-prev {
+  animation: contactFadeIn 0.24s ease-out both;
+  will-change: opacity, transform;
+}
+
+@keyframes contactFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.info-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.info-card p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.contact-meta-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 0;
+  margin-bottom: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.65);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  font-size: 0.88rem;
+}
+
+/* Form Submit Button */
+.contact-form-card .btn {
+  width: 100%;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  line-height: 1;
+}
+
+/* Direct Action Buttons Stack: WhatsApp -> Mail -> Instagram */
+.contact-action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: auto;
+}
+
+.contact-action-stack a.btn {
+  text-decoration: none;
+}
+
+/* Frosted Capsule Pill + Circular Left Icon Badge (No Nested Blur Pass) */
+.contact-action-stack .btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 52px;
+  padding: 5px 18px 5px 5px;
+  justify-content: flex-start;
+  gap: 13px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-sub-bg);
+  background-image: var(--glass-sub-bg);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: var(--green-dark);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  box-shadow:
+    0 5px 14px rgba(13, 59, 18, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(22, 101, 28, 0.08);
+  transition:
+    transform 0.24s var(--ease-apple),
+    box-shadow 0.24s var(--ease-apple),
+    background 0.24s var(--ease-apple);
+}
+
+.contact-action-stack .btn:hover {
+  background: var(--glass-bg-hover);
+  background-image: var(--glass-bg-hover);
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 20px rgba(13, 59, 18, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Circular Colored Icon Badge on the Left */
+.contact-action-stack .btn::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow:
+    0 3px 10px rgba(13, 59, 18, 0.18),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.45);
+  z-index: 0;
+}
+
+.contact-action-stack .btn-whatsapp::before {
+  background: #1ea952;
+}
+
+.contact-action-stack .btn-mail::before {
+  background: #d93025;
+}
+
+.contact-action-stack .btn-instagram::before {
+  background-color: #dc2743;
+  background-image: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+}
+
+.contact-action-stack .btn .btn-app-icon {
+  position: relative;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  flex-shrink: 0;
+  color: #ffffff;
+  stroke: #ffffff;
+}
+
+.contact-action-stack .btn span {
+  position: relative;
+  z-index: 1;
+  color: var(--green-dark);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Highlighted Instagram Capsule (Matches Home Highlight) */
+.contact-action-stack .btn-instagram {
+  outline: 1.5px solid rgba(220, 39, 67, 0.34);
+  outline-offset: 2px;
+  box-shadow:
+    0 5px 16px rgba(220, 39, 67, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.contact-action-stack .btn-instagram::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 75%
+  );
+  transform: translate3d(-120%, 0, 0);
+  animation: instaSheen 4.2s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.contact-action-stack .btn-instagram:hover {
+  box-shadow:
+    0 8px 22px rgba(220, 39, 67, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-action-stack .btn-instagram::after {
+    animation: none;
+  }
+
+  #tab-contact.active.slide-next,
+  #tab-contact.active.slide-prev {
+    animation: none;
+  }
+}
+
+.btn-app-icon {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+/* Base App Themes (Used by Cart Drawer WhatsApp CTA) */
+.btn-whatsapp {
+  background: #1ea952;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(30, 169, 82, 0.24);
+}
+
+.btn-whatsapp:hover {
+  background: #178d43;
+}
+
+.btn-mail {
+  background: #d93025;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(217, 48, 37, 0.22);
+}
+
+.btn-mail:hover {
+  background: #b8251b;
+}
+
+.btn-instagram {
+  background-color: #dc2743;
+  background-image: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+  background-origin: border-box;
+  background-clip: border-box;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(220, 39, 67, 0.24);
+}
+
+.btn-instagram:hover {
+  filter: brightness(0.94);
+}
+
+@media (max-width: 780px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-card,
+  .contact-info-stack,
+  .info-card {
+    height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-form-card,
+  .info-card {
+    box-shadow: 0 4px 14px rgba(13, 59, 18, 0.06);
+  }
+
+  .contact-action-stack .btn {
+    height: 48px;
+    padding: 4px 16px 4px 4px;
+    gap: 11px;
+    font-size: 0.88rem;
+  }
+
+  .contact-action-stack .btn::before {
+    left: 4px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .contact-action-stack .btn .btn-app-icon {
+    width: 38px;
+    height: 38px;
+    padding: 7.5px;
+  }
+
+  .contact-action-stack .btn-instagram::after {
+    animation: none;
+  }
+}
