@@ -7,7 +7,7 @@
       "500 g",
       "1 kg"
     ],
-    "image": "Assets/ProductImages/WEBP/afco-hyperbuild.WEBP",
+    "image": "Assets/ProductImages/WEBP/afco-hyperbuild.webp",
     "tagline": "Concentrated feed supplement powder for goats, sheep and cattle",
     "description": "AFCO HYPERBUILD is a concentrated feed supplement powder formulated with vitamins, chelated minerals, amino acids, probiotics, and enzymes. Designed to be fed loose on a free-choice basis to support overall animal performance.",
     "benefits": [
@@ -25,7 +25,7 @@
       "1 L",
       "5 L"
     ],
-    "image": "Assets/ProductImages/WEBP/livertone.WEBP",
+    "image": "Assets/ProductImages/WEBP/livertone.webp",
     "tagline": "Liver and digestive tonic for goats, sheep and cattle",
     "description": "LIVERTONE is a specialized liver and digestive tonic enriched with calcium, B-complex vitamins, yeast, liver extract, silymarin, and beneficial herbs to keep digestive systems functioning efficiently.",
     "benefits": [
@@ -43,7 +43,7 @@
       "1 L",
       "5 L"
     ],
-    "image": "Assets/ProductImages/WEBP/ayurcal-h.WEBP",
+    "image": "Assets/ProductImages/WEBP/ayurcal-h.webp",
     "tagline": "Banana-flavoured chelated calcium suspension for cattle, calves, goats and sheep",
     "description": "AYURCAL-H is a palatable, banana-flavoured chelated calcium suspension fortified with phosphorus, vitamins, minerals, amino acids, and herbs for optimal skeletal and dairy performance.",
     "benefits": [
@@ -61,7 +61,7 @@
       "500 ml",
       "1 L"
     ],
-    "image": "Assets/ProductImages/WEBP/multimust-h.WEBP",
+    "image": "Assets/ProductImages/WEBP/multimust-h.webp",
     "tagline": "Multivitamin and mineral liquid for goats and large animals",
     "description": "MULTIMUST-H is a comprehensive multivitamin and mineral liquid containing vitamins A, D3, E, H (biotin), C, and B-complex, enriched with omega fatty acids, zinc, cobalt, selenium, and essential trace nutrients.",
     "benefits": [
@@ -79,7 +79,7 @@
       "1 L",
       "5 L"
     ],
-    "image": "Assets/ProductImages/WEBP/gm-advance.WEBP",
+    "image": "Assets/ProductImages/WEBP/gm-advance.webp",
     "tagline": "Palatable liquid nutritive formula for goats",
     "description": "GM-ADVANCE is a palatable liquid nutritive formula specially designed for goats, combining vitamins, minerals, digestive enzymes, and appetite- and liver-boosting herbs.",
     "benefits": [
@@ -97,7 +97,7 @@
       "2 kg",
       "5 kg"
     ],
-    "image": "Assets/ProductImages/WEBP/znlb-multipurpose-nutritional-lick-block.WEBP",
+    "image": "Assets/ProductImages/WEBP/znlb-multipurpose-nutritional-lick-block.webp",
     "tagline": "Free-choice mineral and salt block for cattle, horses, goats, sheep, deer and other herbivores",
     "description": "ZNLB Multipurpose is a weather-resistant, free-choice mineral and salt lick block supplying calcium, phosphorus, magnesium, zinc, trace minerals, and vitamins A, D3, E, and biotin.",
     "benefits": [
@@ -115,7 +115,7 @@
       "2 kg",
       "5 kg"
     ],
-    "image": "Assets/ProductImages/WEBP/znlb-gain-plus-lick-block.WEBP",
+    "image": "Assets/ProductImages/WEBP/znlb-gain-plus-lick-block.webp",
     "tagline": "Palatable free-choice lick block made specially for goats and sheep",
     "description": "ZNLB Gain+ is a weather-resistant, palatable free-choice nutritional lick block tailored for goats and sheep, enriched with minerals, vitamins, B-complex, dried yeast, and herbal extract.",
     "benefits": [
