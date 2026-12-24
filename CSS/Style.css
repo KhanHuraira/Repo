@@ -711,6 +711,12 @@ img {
   color: var(--green-dark);
 }
 
+.required-mark {
+  color: var(--orange-primary);
+  font-weight: 700;
+  margin-left: 2px;
+}
+
 .form-group input,
 .form-group select,
 .form-group textarea {
@@ -748,21 +754,33 @@ img {
 .footer-card {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 20px 28px;
+  padding: 8px 28px 20px;
   background: transparent;
   border: none;
   border-radius: var(--radius-md);
   box-shadow: none;
 }
 
-.footer-top {
+.footer-bottom {
   width: 100%;
+  padding-top: 16px;
+  border-top: 1px solid rgba(107, 114, 109, 0.25);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
+  font-size: 0.8rem;
+  color: #808782;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.footer-bottom strong {
+  color: #636a65;
+  font-weight: 600;
 }
 
 .footer-brand {
@@ -798,44 +816,6 @@ img {
   font-size: 0.74rem;
   font-weight: 400;
   color: #848b86;
-}
-
-.footer-bottom {
-  width: 100%;
-  padding-top: 14px;
-  border-top: 1px solid rgba(107, 114, 109, 0.2);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  font-size: 0.8rem;
-  color: #808782;
-}
-
-.footer-bottom p {
-  margin: 0;
-}
-
-.footer-bottom strong {
-  color: #636a65;
-  font-weight: 600;
-}
-
-.footer-credit {
-  font-size: 0.79rem;
-}
-
-.footer-credit-link {
-  color: #747c76;
-  font-weight: 500;
-  text-decoration: none;
-  transition: color 0.2s var(--ease-apple);
-}
-
-.footer-credit-link:hover {
-  color: var(--green-dark);
-  text-decoration: underline;
 }
 
 /* ==================== FROSTED FLOATING BOTTOM NAV PANEL ==================== */
@@ -1527,10 +1507,9 @@ img {
   }
 
   .footer-card {
-    padding: 20px 18px;
+    padding: 8px 18px 20px;
   }
 
-  .footer-top,
   .footer-bottom {
     flex-direction: column;
     justify-content: center;
