@@ -557,7 +557,11 @@ const ZakProducts = (() => {
     grid.dataset.count = String(filtered.length);
 
     if (filtered.length === 0) {
-      grid.innerHTML = `<div class="empty-state">No products matched your filter. Try another category or keyword.</div>`;
+      grid.innerHTML = `
+        <div class="empty-state">
+          <p>No products matched your filter. Try another category or keyword.</p>
+          <p class="empty-state-highlight">Will be available soon</p>
+        </div>`;
       return;
     }
 

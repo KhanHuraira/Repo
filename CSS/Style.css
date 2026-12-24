@@ -739,6 +739,105 @@ img {
   box-shadow: 0 0 0 3px rgba(22, 101, 28, 0.12);
 }
 
+/* ==================== SITE FOOTER ==================== */
+.site-footer {
+  margin-top: 28px;
+  padding-bottom: 32px;
+}
+
+.footer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 28px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.footer-top {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 8px;
+  opacity: 0.78;
+}
+
+.footer-brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.footer-brand-name {
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #6b726d;
+  letter-spacing: 0.01em;
+}
+
+.footer-tagline {
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: #848b86;
+}
+
+.footer-bottom {
+  width: 100%;
+  padding-top: 14px;
+  border-top: 1px solid rgba(107, 114, 109, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 0.8rem;
+  color: #808782;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.footer-bottom strong {
+  color: #636a65;
+  font-weight: 600;
+}
+
+.footer-credit {
+  font-size: 0.79rem;
+}
+
+.footer-credit-link {
+  color: #747c76;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s var(--ease-apple);
+}
+
+.footer-credit-link:hover {
+  color: var(--green-dark);
+  text-decoration: underline;
+}
+
 /* ==================== FROSTED FLOATING BOTTOM NAV PANEL ==================== */
 .bottom-pill-nav {
   position: fixed;
@@ -1421,6 +1520,21 @@ img {
 
   .cart-btn-label {
     display: none;
+  }
+
+  .site-footer {
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .footer-card {
+    padding: 20px 18px;
+  }
+
+  .footer-top,
+  .footer-bottom {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
   }
 
   .bottom-pill-nav {

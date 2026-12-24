@@ -275,6 +275,18 @@
   animation: revealCard 0.5s var(--ease-apple-spring) 0.06s both;
 }
 
+.empty-state p {
+  margin: 0;
+}
+
+.empty-state-highlight {
+  margin-top: 10px !important;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--orange-primary);
+}
+
 /* ==================== PRODUCT DETAIL MODAL (UNIFIED STICKY SCROLL) ==================== */
 #productDetailModal {
   --zoom-from-x: 0px;

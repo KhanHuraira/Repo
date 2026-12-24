@@ -9,6 +9,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const FALLBACK_IMAGE = "Assets/Logo.png";
   let cartCloseTimer = null;
 
+  const footerYearEl = document.getElementById("footerYear");
+  if (footerYearEl) {
+    footerYearEl.textContent = String(new Date().getFullYear());
+  }
+
   ZakStorage.initVisitorModal();
   ZakNavigation.init();
 
@@ -93,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // 4. Populate About Tab Headquarters Address & Map Iframe
+    // 4. Populate About Tab Headquarters Address, Map Iframe & Map Links
     if (creds.location && typeof creds.location === "object") {
       const addressEl = document.getElementById("aboutAddressText");
       if (addressEl) {
@@ -105,6 +110,16 @@ document.addEventListener("DOMContentLoaded", () => {
       const mapIframe = document.getElementById("aboutMapIframe");
       if (mapIframe && creds.location.mapEmbedUrl) {
         mapIframe.src = creds.location.mapEmbedUrl;
+      }
+
+      const mapLink = document.getElementById("aboutMapLink");
+      if (mapLink && creds.location.mapUrl) {
+        mapLink.setAttribute("href", creds.location.mapUrl);
+      }
+
+      const directionsBtn = document.getElementById("aboutDirectionsBtn");
+      if (directionsBtn && creds.location.mapDirectionsUrl) {
+        directionsBtn.setAttribute("href", creds.location.mapDirectionsUrl);
       }
     }
   }
@@ -309,7 +324,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  /* ==================== EXISTING WHATSAPP CTAs ==================== */
+  /* ==================== WHATSAPP CTAs ==================== */
   const heroWhatsappBtn = document.getElementById("heroWhatsappBtn");
   if (heroWhatsappBtn) {
     heroWhatsappBtn.addEventListener("click", () => {
@@ -330,11 +345,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ZakStorage.saveVisitor(name, location);
       }
 
-      const formattedBody = [
-        `*Inquiry Type:* ${topic}`,
-        `*Details:* ${msg}`
-      ].join("\n");
-
+      const formattedBody = `I would like to inquire about a *${topic}*. Specifically, ${msg}`;
       ZakStorage.openWhatsApp(formattedBody);
     });
   }
@@ -349,7 +360,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const aboutWhatsappBtn = document.getElementById("aboutWhatsappBtn");
   if (aboutWhatsappBtn) {
     aboutWhatsappBtn.addEventListener("click", () => {
-      ZakStorage.openWhatsApp("I would like to know more about Zak Agro Nutrition and schedule a discussion.");
+      ZakStorage.openWhatsApp("I would like to know more about Zak Agro Nutrition and schedule a discussion/meeting.");
     });
   }
 });

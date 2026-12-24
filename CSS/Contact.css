@@ -185,6 +185,8 @@
   position: relative;
   z-index: 1;
   color: var(--green-dark);
+  line-height: 1.35;
+  padding-block: 2px;
   overflow: hidden;
   text-overflow: ellipsis;
 }

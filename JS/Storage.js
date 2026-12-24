@@ -1,151 +1,161 @@
 const ZakStorage = (() => {
-  // Default fallback credentials (overridden automatically when Data/credential.json loads)
+  const VISITOR_KEY = "zak_agro_visitor";
+  const CART_KEY = "zak_agro_cart";
+
   let credentials = {
-    whatsappNumber: "919876543210",
-    primaryContactNumber: "+91 98765 43210",
-    secondaryContactNumber: "",
-    email: "sales@zakagronutrition.com",
-    emailSubject: "Product & Export Inquiry - Zak Agro Nutrition",
-    instagramUrl: "https://www.instagram.com/zakagronutrition/"
+    brandName: "Zak Agro Nutrition",
+    primaryContactNumber: "+91 7021606224",
+    secondaryContactNumber: "+91 9076361864",
+    whatsappNumber: "917021606224",
+    email: "zakagronutrition@gmail.com"
   };
 
-  const VISITOR_STORAGE_KEY = "zak_agro_visitor_v1";
-  const CART_STORAGE_KEY = "zak_agro_cart_v1";
-  const cartListeners = [];
-  let pendingVisitorCallback = null;
-  let visitorCloseTimer = null;
+  let cartListeners = [];
+  let pendingCartSend = false;
 
-  function setCredentials(data) {
-    if (!data || typeof data !== "object") return;
-    credentials = {
-      ...credentials,
-      ...data
-    };
-  }
-
-  function getCredentials() {
-    return credentials;
+  /* ==================== CREDENTIALS ==================== */
+  function setCredentials(creds) {
+    if (creds && typeof creds === "object") {
+      credentials = { ...credentials, ...creds };
+    }
   }
 
   function getCleanWhatsAppNumber() {
-    const raw = String(credentials.whatsappNumber || "919876543210");
-    const digitsOnly = raw.replace(/\D/g, "");
-    return digitsOnly || "919876543210";
+    const raw = credentials.whatsappNumber || "917021606224";
+    const digits = String(raw).replace(/\D/g, "");
+    return digits || "917021606224";
   }
 
+  /* ==================== VISITOR DETAILS ==================== */
   function getVisitor() {
     try {
-      const raw = localStorage.getItem(VISITOR_STORAGE_KEY);
-      return raw ? JSON.parse(raw) : null;
+      const saved = localStorage.getItem(VISITOR_KEY);
+      if (!saved) return null;
+      const parsed = JSON.parse(saved);
+      if (parsed && (parsed.name || parsed.location)) {
+        return {
+          name: String(parsed.name || "").trim(),
+          location: String(parsed.location || "").trim()
+        };
+      }
+      return null;
     } catch {
       return null;
     }
   }
 
-  function hasCompleteVisitor() {
-    const visitor = getVisitor();
-    return Boolean(visitor && visitor.name && visitor.location);
-  }
-
   function saveVisitor(name, location) {
-    const cleanData = {
-      name: name.trim(),
-      location: location.trim(),
-      savedAt: new Date().toISOString()
+    const visitor = {
+      name: String(name || "").trim(),
+      location: String(location || "").trim()
     };
-    localStorage.setItem(VISITOR_STORAGE_KEY, JSON.stringify(cleanData));
-    updateVisitorUI(cleanData);
-    return cleanData;
+    try {
+      localStorage.setItem(VISITOR_KEY, JSON.stringify(visitor));
+    } catch {
+      // Ignore storage quota errors
+    }
+    updateVisitorGreeting();
+    return visitor;
   }
 
-  function updateVisitorUI(visitor) {
+  function updateVisitorGreeting() {
     const greetingEl = document.getElementById("visitorGreeting");
-    const contactNameEl = document.getElementById("contactName");
-    const contactLocationEl = document.getElementById("contactLocation");
-    const modalNameInput = document.getElementById("visitorNameInput");
-    const modalLocationInput = document.getElementById("visitorLocationInput");
+    if (!greetingEl) return;
 
-    if (visitor && visitor.name) {
-      if (greetingEl) {
-        greetingEl.textContent = visitor.location
-          ? `${visitor.name} • ${visitor.location}`
-          : visitor.name;
-      }
-      if (contactNameEl && !contactNameEl.value) {
-        contactNameEl.value = visitor.name;
-      }
-      if (contactLocationEl && !contactLocationEl.value) {
-        contactLocationEl.value = visitor.location;
-      }
-      if (modalNameInput) {
-        modalNameInput.value = visitor.name;
-      }
-      if (modalLocationInput) {
-        modalLocationInput.value = visitor.location;
-      }
+    const visitor = getVisitor();
+    if (visitor && visitor.name && visitor.location) {
+      greetingEl.textContent = `${visitor.name} • ${visitor.location}`;
+    } else if (visitor && visitor.name) {
+      greetingEl.textContent = visitor.name;
+    } else if (visitor && visitor.location) {
+      greetingEl.textContent = visitor.location;
     } else {
-      if (greetingEl) {
-        greetingEl.textContent = "Set Name & Location";
-      }
+      greetingEl.textContent = "Set Name & Location";
     }
   }
 
-  function openVisitorModal(options = {}) {
-    const { onComplete = null, isCartInquiry = false } = options;
+  function openVisitorModal({ isCartInquiry = false } = {}) {
     const modal = document.getElementById("visitorModal");
+    const nameInput = document.getElementById("visitorNameInput");
+    const locationInput = document.getElementById("visitorLocationInput");
     const submitBtn = document.getElementById("saveVisitorSubmitBtn");
-    const skipBtn = document.getElementById("skipVisitorBtn");
-
     if (!modal) return;
 
-    if (visitorCloseTimer) {
-      clearTimeout(visitorCloseTimer);
-      visitorCloseTimer = null;
-    }
+    pendingCartSend = Boolean(isCartInquiry);
 
-    pendingVisitorCallback = typeof onComplete === "function" ? onComplete : null;
-    updateVisitorUI(getVisitor());
-
+    const visitor = getVisitor();
+    if (nameInput) nameInput.value = visitor ? visitor.name : "";
+    if (locationInput) locationInput.value = visitor ? visitor.location : "";
     if (submitBtn) {
-      submitBtn.textContent = isCartInquiry ? "Save & Send on WhatsApp" : "Save Details";
-    }
-    if (skipBtn) {
-      skipBtn.textContent = isCartInquiry ? "Skip & Send Without Details" : "Cancel";
+      submitBtn.textContent = pendingCartSend ? "Save & Send Inquiry" : "Save Details";
     }
 
-    modal.classList.remove("is-closing", "is-opening");
     modal.hidden = false;
-    void modal.offsetWidth;
-    modal.classList.add("is-opening");
   }
 
-  function closeVisitorModal(runCallback = false) {
+  function closeVisitorModal() {
     const modal = document.getElementById("visitorModal");
-    if (!modal || modal.hidden || modal.classList.contains("is-closing")) return;
-
-    const callback = pendingVisitorCallback;
-    pendingVisitorCallback = null;
-
-    modal.classList.remove("is-opening");
-    void modal.offsetWidth;
-    modal.classList.add("is-closing");
-
-    visitorCloseTimer = setTimeout(() => {
-      modal.hidden = true;
-      modal.classList.remove("is-closing");
-      visitorCloseTimer = null;
-
-      if (runCallback && typeof callback === "function") {
-        callback();
-      }
-    }, 310);
+    if (!modal) return;
+    modal.hidden = true;
+    pendingCartSend = false;
   }
 
-  /* ==================== CART LOCALSTORAGE MANAGEMENT ==================== */
+  function initVisitorModal() {
+    updateVisitorGreeting();
+
+    const modal = document.getElementById("visitorModal");
+    const form = document.getElementById("visitorForm");
+    const closeBtn = document.getElementById("closeVisitorModalBtn");
+    const skipBtn = document.getElementById("skipVisitorBtn");
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closeVisitorModal);
+    }
+
+    if (skipBtn) {
+      skipBtn.addEventListener("click", () => {
+        const shouldSend = pendingCartSend;
+        closeVisitorModal();
+        if (shouldSend) {
+          dispatchCartWhatsApp();
+        }
+      });
+    }
+
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeVisitorModal();
+      });
+    }
+
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("visitorNameInput").value.trim();
+        const location = document.getElementById("visitorLocationInput").value.trim();
+        if (name || location) {
+          saveVisitor(name, location);
+        }
+        const shouldSend = pendingCartSend;
+        closeVisitorModal();
+        if (shouldSend) {
+          dispatchCartWhatsApp();
+        }
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal && !modal.hidden) {
+        closeVisitorModal();
+      }
+    });
+  }
+
+  /* ==================== CART MANAGEMENT ==================== */
   function getCart() {
     try {
-      const raw = localStorage.getItem(CART_STORAGE_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
+      const saved = localStorage.getItem(CART_KEY);
+      const parsed = saved ? JSON.parse(saved) : [];
       return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
@@ -153,216 +163,171 @@ const ZakStorage = (() => {
   }
 
   function saveCart(items) {
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
-    updateCartBadge(true);
-    cartListeners.forEach((listener) => listener(items));
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(items));
+    } catch {
+      // Ignore storage quota errors
+    }
+    updateCartBadge();
+    cartListeners.forEach((fn) => fn(items));
   }
 
-  function resolveItemSize(product) {
-    if (product.selectedSize && String(product.selectedSize).trim()) {
-      return String(product.selectedSize).trim();
-    }
-    if (Array.isArray(product.size) && product.size.length > 0) {
-      return String(product.size[0]).trim();
-    }
-    if (product.packSize && String(product.packSize).trim()) {
-      return String(product.packSize).trim();
-    }
-    return "Standard Pack";
+  function getCartCount() {
+    return getCart().reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
+  }
+
+  function updateCartBadge() {
+    const badge = document.getElementById("cartCountBadge");
+    if (!badge) return;
+    const count = getCartCount();
+    badge.textContent = String(count);
+    badge.hidden = count === 0;
   }
 
   function addToCart(product, quantity = 1) {
     if (!product || !product.id) return;
-    const qtyToAdd = Math.max(1, parseInt(quantity, 10) || 1);
-    const chosenSize = resolveItemSize(product);
-    const cartKey = `${product.id}::${chosenSize}`;
-    const cart = getCart();
-    const existingIndex = cart.findIndex((item) => (item.cartKey || item.id) === cartKey);
+    const qty = Math.max(1, Number(quantity) || 1);
+    const packSize = product.selectedSize || product.packSize || "Standard Pack";
+    const cartKey = `${product.id}__${packSize}`;
 
-    if (existingIndex > -1) {
-      cart[existingIndex].quantity += qtyToAdd;
+    const items = getCart();
+    const existing = items.find((item) => item.cartKey === cartKey);
+
+    if (existing) {
+      existing.quantity = (Number(existing.quantity) || 0) + qty;
     } else {
-      cart.push({
+      items.push({
         cartKey,
         id: product.id,
         name: product.name,
-        category: product.category,
-        packSize: chosenSize,
-        image: product.image || "Assets/Logo.png",
-        quantity: qtyToAdd
+        category: product.category || "",
+        packSize,
+        image: product.image || "",
+        quantity: qty
       });
     }
 
-    saveCart(cart);
+    saveCart(items);
   }
 
-  function updateCartQuantity(itemKey, delta) {
-    const cart = getCart();
-    const index = cart.findIndex((item) => (item.cartKey || item.id) === itemKey);
+  function updateCartQuantity(cartKey, delta) {
+    const items = getCart();
+    const index = items.findIndex((item) => (item.cartKey || item.id) === cartKey);
     if (index === -1) return;
 
-    const nextQty = cart[index].quantity + delta;
+    const nextQty = (Number(items[index].quantity) || 0) + Number(delta || 0);
     if (nextQty <= 0) {
-      cart.splice(index, 1);
+      items.splice(index, 1);
     } else {
-      cart[index].quantity = nextQty;
+      items[index].quantity = nextQty;
     }
 
-    saveCart(cart);
+    saveCart(items);
   }
 
-  function removeFromCart(itemKey) {
-    const updated = getCart().filter((item) => (item.cartKey || item.id) !== itemKey);
-    saveCart(updated);
+  function removeFromCart(cartKey) {
+    const items = getCart().filter((item) => (item.cartKey || item.id) !== cartKey);
+    saveCart(items);
   }
 
-  function getCartCount() {
-    return getCart().reduce((total, item) => total + (item.quantity || 0), 0);
+  function clearCart() {
+    saveCart([]);
   }
 
   function onCartChange(listener) {
     if (typeof listener === "function") {
       cartListeners.push(listener);
     }
+    updateCartBadge();
   }
 
-  function updateCartBadge(animate = false) {
-    const badge = document.getElementById("cartCountBadge");
-    const triggerBtn = document.getElementById("openCartBtn");
-    const count = getCartCount();
-
-    if (badge) {
-      badge.textContent = String(count);
-      badge.hidden = count === 0;
+  /* ==================== WHATSAPP MESSAGE BUILDER ==================== */
+  function buildIntroLine(visitor) {
+    if (!visitor) return "";
+    if (visitor.name && visitor.location) {
+      return `I'm ${visitor.name} from ${visitor.location}.`;
     }
-
-    if (animate && triggerBtn) {
-      triggerBtn.classList.remove("cart-bump");
-      void triggerBtn.offsetWidth;
-      triggerBtn.classList.add("cart-bump");
+    if (visitor.name) {
+      return `I'm ${visitor.name}.`;
     }
+    if (visitor.location) {
+      return `I'm reaching out from ${visitor.location}.`;
+    }
+    return "";
   }
 
-  /* ==================== WHATSAPP REDIRECT HELPERS ==================== */
-  function buildWhatsAppUrl(customBody) {
+  function buildWhatsAppUrl(bodyText) {
+    const brandName = credentials.brandName || "Zak Agro Nutrition";
     const visitor = getVisitor();
-    const lines = ["Hello *Zak Agro Nutrition*,"];
+    const introLine = buildIntroLine(visitor);
 
-    if (visitor && visitor.name) {
-      lines.push(`*Name:* ${visitor.name}`);
+    const sections = [`Hello *${brandName}*,`];
+    if (introLine) {
+      sections.push(introLine);
     }
-    if (visitor && visitor.location) {
-      lines.push(`*Location:* ${visitor.location}`);
+    if (bodyText && String(bodyText).trim()) {
+      sections.push(String(bodyText).trim());
     }
 
-    lines.push("");
-    lines.push(customBody);
-
-    const encodedText = encodeURIComponent(lines.join("\n"));
-    return `https://wa.me/${getCleanWhatsAppNumber()}?text=${encodedText}`;
+    const fullMessage = sections.join("\n\n");
+    const phone = getCleanWhatsAppNumber();
+    return `https://wa.me/${phone}?text=${encodeURIComponent(fullMessage)}`;
   }
 
-  function openWhatsApp(customBody) {
-    const url = buildWhatsAppUrl(customBody);
+  function openWhatsApp(bodyText) {
+    const url = buildWhatsAppUrl(bodyText);
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
-  function dispatchCartWhatsAppMessage() {
-    const cart = getCart();
-    if (cart.length === 0) return;
+  function dispatchCartWhatsApp() {
+    const items = getCart();
+    if (items.length === 0) return;
 
-    const itemLines = cart.map(
-      (item, index) =>
-        `${index + 1}. *${item.name}* (${item.category} — *${item.packSize}*) × *Qty: ${item.quantity}*`
-    );
+    const totalItems = getCartCount();
+    const itemLines = items.map((item, idx) => {
+      const catText = item.category ? `${item.category} — ` : "";
+      return `${idx + 1}. *${item.name}* (${catText}*${item.packSize}*) × *Qty: ${item.quantity}*`;
+    });
 
-    const message = [
-      "I would like to request pricing, COA, and availability for the following products in my inquiry cart:",
+    const bodyText = [
+      "I would like to request pricing and availability for the following products:",
       "",
       ...itemLines,
       "",
-      `*Total Items:* ${getCartCount()}`
+      `*Total Items:* ${totalItems}`
     ].join("\n");
 
-    openWhatsApp(message);
+    openWhatsApp(bodyText);
   }
 
   function sendCartWhatsApp() {
-    if (getCart().length === 0) return;
+    const items = getCart();
+    if (items.length === 0) return;
 
-    if (!hasCompleteVisitor()) {
-      openVisitorModal({
-        isCartInquiry: true,
-        onComplete: dispatchCartWhatsAppMessage
-      });
+    const visitor = getVisitor();
+    if (!visitor || (!visitor.name && !visitor.location)) {
+      openVisitorModal({ isCartInquiry: true });
       return;
     }
 
-    dispatchCartWhatsAppMessage();
-  }
-
-  function initVisitorModal() {
-    const modal = document.getElementById("visitorModal");
-    const form = document.getElementById("visitorForm");
-    const skipBtn = document.getElementById("skipVisitorBtn");
-    const closeBtn = document.getElementById("closeVisitorModalBtn");
-    const nameInput = document.getElementById("visitorNameInput");
-    const locationInput = document.getElementById("visitorLocationInput");
-
-    if (modal) {
-      modal.hidden = true;
-    }
-
-    const existing = getVisitor();
-    updateVisitorUI(existing);
-    updateCartBadge(false);
-
-    if (closeBtn) {
-      closeBtn.addEventListener("click", () => closeVisitorModal(false));
-    }
-
-    if (modal) {
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) closeVisitorModal(false);
-      });
-    }
-
-    if (skipBtn) {
-      skipBtn.addEventListener("click", () => {
-        closeVisitorModal(true);
-      });
-    }
-
-    if (form) {
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (!nameInput.value.trim() || !locationInput.value.trim()) return;
-        saveVisitor(nameInput.value, locationInput.value);
-        closeVisitorModal(true);
-      });
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal && !modal.hidden) {
-        closeVisitorModal(false);
-      }
-    });
+    dispatchCartWhatsApp();
   }
 
   return {
     setCredentials,
-    getCredentials,
     getVisitor,
     saveVisitor,
     openVisitorModal,
+    initVisitorModal,
     getCart,
+    getCartCount,
     addToCart,
     updateCartQuantity,
     removeFromCart,
-    getCartCount,
+    clearCart,
     onCartChange,
+    buildWhatsAppUrl,
     openWhatsApp,
-    sendCartWhatsApp,
-    initVisitorModal
+    sendCartWhatsApp
   };
 })();
