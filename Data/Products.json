@@ -123,23 +123,5 @@
       "Enriched with B-complex vitamins, dried yeast, and herbal extract",
       "Weather-resistant block designed for easy free-choice feeding"
     ]
-  },
-  {
-  "id": "sabri-ji",
-  "name": "SABRI JI",
-  "category": "Powder",
-  "size": [
-    "1 kg",
-    "2 kg",
-    "5 kg"
-  ],
-  "image": "Assets/ProductImages/WEBP/sabri-ji.webp",
-  "tagline": "Feed supplement powder for livestock",
-  "description": "SABRI JI is a feed supplement powder formulated to support livestock nutrition and daily performance.",
-  "benefits": [
-    "Supports daily nutrition and feed intake",
-    "Supports overall growth and vitality",
-    "Available in convenient bulk pack sizes"
-  ]
-}
+  }
 ]
